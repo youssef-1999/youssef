@@ -7,15 +7,24 @@ export const projects = [
   github: "https://github.com/youssef-1999/amr_gym",
   demo: "https://coachamr.netlify.app/",
 },
+{
+  title:'Signup Signin System',
+  desc:"A simple signup and signin system using HTML, CSS, Bootstrap, and JavaScript with LocalStorage authentication.",
+  tags: ["React", "JSX", "Tailwind CSS", "JavaScript","LocalStorage","Authentication","React Icons","React Router"],
+  image: "/signup.png",
+  github: "https://github.com/youssef-1999/signin-signup",
+  demo: "https://signin-signup-brown.vercel.app/",
+},
+{
+  title:'Games Website',
+  desc:"Website for just viewing and reviewing games in details, type,rate,description",
+  tags: ["HTML", "CSS", "Bootstrap CSS", "JavaScript","Font Awesome",],
+  image: "/game.png",
+  github: "https://github.com/youssef-1999/game",
+  demo: "https://game-nine-flax.vercel.app/",
+}
+,
 
-  {
-    title: "Login System",
-    desc: "A simple login and registration system using HTML, CSS, Bootstrap, and JavaScript with LocalStorage authentication.",
-    tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
-    image: "/login.png",
-    github: "https://github.com/youssef-1999/login_system",
-    demo: "https://login-system-z4bi.vercel.app/",
-  },
   {
   title: "Hotel Booking Application",
   desc: "A responsive hotel booking application that allows users to search hotels, check availability, and make reservations with a clean UI.",

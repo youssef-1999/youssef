@@ -7,7 +7,7 @@ function IntroVideo() {
       autoPlay
       muted
       playsInline
-      className="w-screen min-h-screen"
+      className="w-screen h-screen"
     />
   );
 }

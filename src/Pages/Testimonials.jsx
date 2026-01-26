@@ -35,29 +35,24 @@ const cardVariants = {
 
 const testimonials = [
   {
-    name: "Sarah Johnson",
-    role: "CEO, TechCorp",
-    text: "Youssef completely transformed our web app from a basic prototype into something sleek, intuitive, and lightning-fast. His deep knowledge of React, attention to pixel-perfect details, and creative problem-solving made the entire project a breeze. He was proactive, always one step ahead, and delivered way beyond expectations—on time and with a smile. Working with him was an absolute game-changer for our team!",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
+    name: "Amr Megahed",
+    role: "Coach Gym",
+    text:'الموقع تحفه حرفيًا. انبهرت بالنتيجة لأنه فاقل من أربع أيام كان جاهز وغير كده عنده الفكرة جاهزة. كل اللي عليك تكلمه بس وهو بيظبط كل حاجة وكرييتف جدًا. بجد شغل الراجل ده عالي أوي ويارب أشوفك أكبر حد في مجالك ❤️❤️',
+    image: "/captain_amr.jpg",
   },
   {
     name: "Cherif Badawi",
     role: "Founder & Technical Lead, Echoes Travel Tech Studio",
     text: "Youssef was an outstanding Frontend Developer Intern at Echoes Travel Tech Studio from April to July 2025. He consistently demonstrated professionalism, creativity, and a strong understanding of frontend technologies. Youssef quickly mastered React, independently integrated backend APIs with minimal guidance, and delivered clean, responsive, accessible, and user-friendly interfaces. He collaborated seamlessly with the team, took initiative on projects, accepted feedback constructively, and showed a true passion for learning. We greatly appreciated his contributions and wish him all the best in his future career!",
-    image: "/cherif.png", // Replace with real photo if you have it
+    image: "/cherif.png", 
   },
   {
-    name: "Michael Smith",
-    role: "Founder, InnovateX",
-    text: "I hired Youssef to rebuild my company's portfolio site from scratch, and the result blew me away. He took my vague ideas and turned them into a clean, modern, high-performance site that's fully responsive and packed with smooth animations. His communication was spot-on throughout, he nailed every revision on the first try, and even suggested optimizations I hadn't thought of. If you're looking for a reliable frontend dev who delivers top-tier work, Youssef is your guy—100% recommended!",
-    image: "https://randomuser.me/api/portraits/men/46.jpg",
+    name: "Captain Beko",
+    role: "Coach Gym",
+    text:'حبيبي يجو الشغل جامد جدا وانشاء الله هنكسر الدنيا تسلم علي الشغل ❤️‍🔥💪🏼',
+    image: "/captain_beko.jpg",
   },
-  {
-    name: "Emily Davis",
-    role: "Product Manager, WebFlow Agency",
-    text: "I've worked with a lot of developers, but Youssef stands out as one of the best. He's incredibly professional, super creative, and ridiculously fast without ever cutting corners. He handled complex API integrations seamlessly, built beautiful reusable components, and made sure everything was accessible and optimized for performance. On top of that, he's a great team player—always open to feedback and bringing fresh ideas to the table. He's exactly the kind of frontend talent you want on any project!",
-    image: "https://randomuser.me/api/portraits/women/65.jpg",
-  },
+
 ];
 
 const Testimonials = () => {

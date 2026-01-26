@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import SplitText from "./SplitText";
 import TextType from "./TextType";
 import GradientText from "./GradientText";
-import ThreeBackground from "./ThreeBackground";
+import BgVideo from "./BgVideo";
 
 function Bio() {
   const handleAnimationComplete = () => {
@@ -14,7 +14,7 @@ function Bio() {
     <div className="relative min-h-screen flex flex-col items-center justify-center px-4 md:px-0 text-white">
       
       {/* 3D Background */}
-      <ThreeBackground />
+      <BgVideo />
 
       {/* Overlay content */}
       <GradientText
@@ -71,7 +71,7 @@ function Bio() {
                      hover:text-white
                      overflow-hidden"
         >
-          <span className="relative z-10">Let's Work Together</span>
+          <span className="relative z-10">Call me Now</span>
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-purple-600 to-pink-600 
                           -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out" />
         </a>
