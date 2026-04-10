@@ -43,9 +43,9 @@ function Bio() {
       <p className="text-lg md:text-xl mt-6 text-gray-300 z-10 relative">
         <TextType
           text={[
+            "FullStack React | Angular | Laravel  | PHP Developer",
             "Computer Engineer",
             "Software Engineer",
-            "Web Developer",
             "Network Engineer",
           ]}
           typingSpeed={75}

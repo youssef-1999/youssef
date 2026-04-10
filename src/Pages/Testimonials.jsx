@@ -41,6 +41,12 @@ const testimonials = [
     image: "/captain_amr.jpg",
   },
   {
+name:"Mariam Ahmed",
+role:'Client',
+text:`Teslm awi y joe👀🌸🌸Gamel awi walhi w To7fa 3ash bgddd`,
+image:"/client.png"
+  },
+  {
     name: "Cherif Badawi",
     role: "Founder & Technical Lead, Echoes Travel Tech Studio",
     text: "Youssef was an outstanding Frontend Developer Intern at Echoes Travel Tech Studio from April to July 2025. He consistently demonstrated professionalism, creativity, and a strong understanding of frontend technologies. Youssef quickly mastered React, independently integrated backend APIs with minimal guidance, and delivered clean, responsive, accessible, and user-friendly interfaces. He collaborated seamlessly with the team, took initiative on projects, accepted feedback constructively, and showed a true passion for learning. We greatly appreciated his contributions and wish him all the best in his future career!",

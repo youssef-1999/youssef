@@ -1,11 +1,35 @@
 export const projects = [
 {
+  title: "Hebomovers System",
+  desc: "Full-stack web application using React.js and Laravel with secure authentication, API integration, and deployment on GoDaddy. Features include login system, protected dashboard, and production-ready environment configuration.",
+  tags: ["ReactJS", "Tailwind CSS", "Laravel", "PHP"],
+  image: "/hebomovers.jpeg",
+  github: "https://github.com/youssef-1999/movies-review",
+  demo: "https://hebomovers.com/",
+},
+{
   title: "Amr Gym Website",
   desc: "A fully dynamic and feature-rich fitness coaching platform built using React.js, JSX, Tailwind CSS, Firebase, and ReactBits. The website showcases client transformations (before & after), highlights the coach’s value proposition, and includes a detailed onboarding form that captures essential client information, including In-Body data. The system also provides a secure authentication flow where the coach can log in to access a dedicated dashboard for managing clients, reviewing submissions, and maintaining data in real time. Designed with a clean UI, responsive layouts, reusable components, and smooth user interactions, the platform delivers a professional and performance-optimized experience across all devices.",
   tags: ["React.js", "JSX", "Tailwind CSS", "Firebase", "ReactBits"],
   image: "/amr_gym.png",
   github: "https://github.com/youssef-1999/amr_gym",
   demo: "https://coachamr.netlify.app/",
+},
+{
+  title: "Angular Auth App",
+  desc:'This is a Full Stack Authentication App built using Angular for the frontend and Laravel for the backend that includes Register and Login features, and if the user forgets their password they can use the Forget Password option by entering their email to receive a reset link, then they can set a new password with confirmation, users can also change their password from inside their profile after logging in, and the project uses Laravel Sanctum for authentication and jwt-decode to verify and decode the token for secure access.',
+  tags: ["Angular.js", "TSX", "Tailwind CSS", "Laravel", "PHP"],
+  image: "/angular_auth.png",
+  github: "https://github.com/youssef-1999/Auth-Angular-Laravel-App",
+  demo: "https://auth-angular-laravel-app.vercel.app/register",
+},
+{
+  title: "Angular Crud App",
+desc:'This is a Full Stack CRUD Application built using Angular for the frontend and Laravel for the backend where users can manage their tasks easily. By default there are no tasks, so the user can create new tasks, edit existing tasks, update them, or delete any task whenever they want. The application demonstrates the full CRUD operations including Create, Read, Update, and Delete with a smooth interaction between Angular and Laravel APIs.' ,
+ tags: ["Angular.js", "TSX", "Tailwind CSS", "Laravel", "PHP"],
+  image: "/angular_crud.png",
+  github: "https://github.com/youssef-1999/angular-app",
+  demo: "https://angular-app-zeta-inky.vercel.app/",
 },
 {
   title:'Signup Signin System',
