@@ -16,7 +16,7 @@ export default function Contact() {
 
         {/* Subtitle */}
         <p className="mt-4 text-gray-700 max-w-2xl mx-auto text-lg leading-relaxed">
-          I’m currently open to Frontend Developer roles, freelance projects,
+          I’m currently open to Full Stack Developer roles, freelance projects,
           and long-term collaborations. Let’s build something impactful.
         </p>
 
@@ -78,7 +78,7 @@ export default function Contact() {
 
         {/* Footer Line */}
         <p className="mt-12 text-sm text-gray-500">
-          © {new Date().getFullYear()} Youssef Abdelbaky — Frontend Developer
+          © {new Date().getFullYear()} Youssef Abdelbaky — FullStack Developer
         </p>
       </div>
     </section>
