@@ -4,6 +4,21 @@ import { motion } from "framer-motion";
 export default function About() {
   const experiences = [
     {
+      year:'2026',
+      title:"FullStack Full Time Remotely",
+      company:"Pan Arab Media",
+      description:[
+        "Architected and built two large-scale Angular admin platforms (Sahla shop management & Markat.co marketplace dashboard) with standalone components, RxJS, and Tailwind CSS.",
+"Designed and maintained a shared UI component library with strict ControlValueAccessor implementations for inputs, selects, toggles, file uploads, and gallery pickers.",
+"Followed a consistent architecture pattern (model → serializer → repository → service → component) across 20+ feature modules including products, orders, warehouses, CMS, roles, and shipping.",
+"Implemented dynamic geo-cascade dropdowns (governorate → city → district) with edit-mode pre-population using reactive form patching and forkJoin for parallel data loading.",
+"Built a flat-key bilingual i18n system (Arabic/English) with dynamic language switching and reactive column/label rendering via getter properties.",
+"Solved complex API integration challenges including Laravel's _method: PUT/DELETE convention, image ID vs. URL normalization for banner payloads, and translation array key mismatches between list and detail endpoints.",
+"Applied OnPush change detection strategy with ChangeDetectorRef and takeUntil(destroy$) patterns for performant, leak-free components.",
+"Contributed to React side projects and Laravel PHP backends, with deployment experience on Netlify and cPanel shared hosting."
+      ]
+    },
+    {
       year: "2025",
       title: "Frontend Intern",
       company: "Echoes Travel Agency",
