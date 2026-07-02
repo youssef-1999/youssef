@@ -13,7 +13,7 @@ export const projects = [
   tags: ["React.js", "JSX", "Tailwind CSS", "Firebase", "ReactBits"],
   image: "/amr_gym.png",
   github: "https://github.com/youssef-1999/amr-gym",
-  demo: "https://coachamr.netlify.app/",
+  demo: "https://captain-amr.vercel.app/",
 },
 {
   title: "Angular Auth App",
