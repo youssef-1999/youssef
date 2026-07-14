@@ -8,6 +8,14 @@ export const projects = [
   demo: "https://hebomovers.com/",
 },
 {
+  title: "Emirates Karama Business Center",
+  desc: "Bilingual (English/Arabic) marketing website for a UAE government transaction services company, built with React and Tailwind CSS. Features smooth scroll-triggered animations with Framer Motion, full RTL layout switching via a language dropdown, a tabbed services explorer covering MOHRE, ICP, DET, Municipality, and Notary Public services, and a floating WhatsApp contact integration.",
+  tags: ["ReactJS", "Tailwind CSS", "Framer Motion", "i18n/RTL"],
+  image: "/shalaby.png",
+  github: "https://github.com/youssef-1999/emirates-karama",
+  demo: "https://mohamed-shalaby.vercel.app/",
+},
+{
   title: "Amr Gym Website",
   desc: "A fully dynamic and feature-rich fitness coaching platform built using React.js, JSX, Tailwind CSS, Firebase, and ReactBits. The website showcases client transformations (before & after), highlights the coach’s value proposition, and includes a detailed onboarding form that captures essential client information, including In-Body data. The system also provides a secure authentication flow where the coach can log in to access a dedicated dashboard for managing clients, reviewing submissions, and maintaining data in real time. Designed with a clean UI, responsive layouts, reusable components, and smooth user interactions, the platform delivers a professional and performance-optimized experience across all devices.",
   tags: ["React.js", "JSX", "Tailwind CSS", "Firebase", "ReactBits"],
