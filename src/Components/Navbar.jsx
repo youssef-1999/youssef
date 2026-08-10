@@ -54,7 +54,7 @@ function Navbar() {
             Contact
           </a>
           <a
-  href="/cv.pdf"
+  href="/YOUSSEF_ABD_EL_Baky_CV.pdf"
   download
   className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 
              hover:bg-indigo-500 hover:text-white transition"
