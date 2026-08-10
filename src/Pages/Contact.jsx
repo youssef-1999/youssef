@@ -1,7 +1,10 @@
 import { Mail, Linkedin, Github, Send, Youtube } from "lucide-react";
+import ReviewForm from "../Components/ReviewForm";
 
 export default function Contact() {
   return (
+    <>
+    <ReviewForm/>
     <section className="relative py-24  text-black overflow-hidden">
       
       {/* Background Glow */}
@@ -82,5 +85,6 @@ export default function Contact() {
         </p>
       </div>
     </section>
+    </>
   );
 }

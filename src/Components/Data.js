@@ -1,5 +1,13 @@
 export const projects = [
 {
+  title: "Markat.co — Admin Dashboard",
+  desc: "Enterprise-grade marketplace admin dashboard built with Angular standalone components, featuring product catalog management, warehouse/geo-cascade systems, 2FA authentication, promotional banners, and a full bilingual (English/Arabic) RTL-aware interface. Built with a layered architecture (model → serializer → repository → service → component) for maintainability at scale.",
+  tags: ["Angular", "Tailwind CSS", "RxJS", "i18n", "RTL"],
+  image: "/shopix.png",
+  github: "", // private/internal repo — leave blank or omit if not public
+  demo: "https://markat.co/",
+},
+{
   title: "Hebomovers System",
   desc: "Full-stack web application using React.js and Laravel with secure authentication, API integration, and deployment on GoDaddy. Features include login system, protected dashboard, and production-ready environment configuration.",
   tags: ["ReactJS", "Tailwind CSS", "Laravel", "PHP"],
