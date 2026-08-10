@@ -5,7 +5,7 @@ export const projects = [
   tags: ["Angular", "Tailwind CSS", "RxJS", "i18n", "RTL"],
   image: "/shopix.png",
   github: "", // private/internal repo — leave blank or omit if not public
-  demo: "https://markat.co/",
+  demo: "https://drive.google.com/file/d/1FGq1wW6Vc--jTk4wwF2nswMKN8yLc5ku/view?usp=sharing",
 },
 {
   title: "Hebomovers System",
