@@ -24,7 +24,7 @@ const App = () => {
  useEffect(() => {
     const timer = setTimeout(() => {
       setShowIntro(false);
-    }, 15000); 
+    }, 10000); 
 
     return () => clearTimeout(timer);
   }, []);
