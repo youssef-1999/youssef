@@ -1,5 +1,22 @@
 export const projects = [
 {
+  title: "WhatsApp UI — Chat Screen",
+  desc: "A WhatsApp-inspired chat interface built with Flutter and Dart, featuring a responsive conversation screen, message bubbles, media messages, and a familiar mobile messaging experience.",
+  tags: ["Flutter", "Dart", "Material UI", "Android"],
+  image: "/whatsapp-ui-chat.png",
+  github: "https://github.com/youssef-1999/WhatsAppChatWeb",
+  demo: "https://whats-app-chat-web.vercel.app/",
+},
+
+{
+  title: "WhatsApp UI — Users List",
+  desc: "A clean WhatsApp-inspired users and conversations list built with Flutter and Dart, featuring contact previews, message status, timestamps, and a responsive mobile UI.",
+  tags: ["Flutter", "Dart", "Material UI", "Android"],
+  image: "/whatsapp-ui.png",
+  github: "https://github.com/youssef-1999/WhatsAppui",
+  demo: "https://whatsappui-steel.vercel.app/",
+},
+{
   title: "Markat.co — Admin Dashboard",
   desc: "Enterprise-grade marketplace admin dashboard built with Angular standalone components, featuring product catalog management, warehouse/geo-cascade systems, 2FA authentication, promotional banners, and a full bilingual (English/Arabic) RTL-aware interface. Built with a layered architecture (model → serializer → repository → service → component) for maintainability at scale.",
   tags: ["Angular", "Tailwind CSS", "RxJS", "i18n", "RTL"],
