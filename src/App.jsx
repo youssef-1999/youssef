@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./Components/Navbar";
 import IntroVideo from "./Components/IntroVideo";
+import SimpleSwiper from "./Components/SimpleSwiper";
 
 // Lazy imports
 const Home = lazy(() => import("./Pages/Home"));
@@ -40,6 +41,9 @@ const App = () => {
             <Home />
           </Suspense>
         </section>
+
+        <SimpleSwiper/>
+       
 
         <section id="about">
           <Suspense fallback={<SectionLoader />}>
