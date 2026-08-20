@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./Components/Navbar";
 import IntroVideo from "./Components/IntroVideo";
 import SimpleSwiper from "./Components/SimpleSwiper";
+import BotpressChat from "./Components/BotpressChat";
 
 // Lazy imports
 const Home = lazy(() => import("./Pages/Home"));
@@ -80,6 +81,7 @@ const App = () => {
             <Contact />
           </Suspense>
         </section>
+        <BotpressChat/>
 
       </main>
     </div>}
