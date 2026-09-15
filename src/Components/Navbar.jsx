@@ -23,7 +23,7 @@ function Navbar() {
       >
         {/* Logo */}
         <ScrollLink to="home" smooth={true} duration={500} className="mr-4 cursor-pointer">
-          <img src="/y.png" alt="Logo" className="w-10 h-10" loading="lazy"/>
+          <img src="/images/y.png" alt="Logo" className="w-10 h-10" loading="lazy"/>
         </ScrollLink>
 
         {/* Desktop Menu */}
