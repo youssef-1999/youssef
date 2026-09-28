@@ -1,5 +1,21 @@
 export const projects = [
 {
+  title: "Contact UI — Contacts App",
+  desc: "A clean contacts app interface built with Flutter and Dart, featuring a contact list, contact details, and a responsive mobile UI.",
+  tags: ["Flutter", "Dart", "Material UI", "Android"],
+  image: "/images/contact.png",
+  github: "https://github.com/youssef-1999/contact-ui",
+  demo: "https://contact-apk-ui.vercel.app/",
+},
+{
+  title: "Space — Explore the Universe App",
+  desc: "A space exploration mobile app built with Flutter and Dart that lets users tour the Sun, all eight planets, and Pluto. Features interactive 3D planet models you can spin with your finger, key facts for each planet, and a sleek dark space-themed UI.",
+  tags: ["Flutter", "Dart", "3D Models", "Android"],
+  image: "/images/space.png",
+  github: "https://github.com/youssef-1999/space-apk",
+  demo: "https://space-ui-eosin.vercel.app/",
+},
+{
   title: "WhatsApp UI — Chat Screen",
   desc: "A WhatsApp-inspired chat interface built with Flutter and Dart, featuring a responsive conversation screen, message bubbles, media messages, and a familiar mobile messaging experience.",
   tags: ["Flutter", "Dart", "Material UI", "Android"],
@@ -16,6 +32,14 @@ export const projects = [
   image: "/images/whatsapp-ui.png",
   github: "https://github.com/youssef-1999/WhatsAppui",
   demo: "https://whatsappui-steel.vercel.app/",
+},
+{
+  title: "Coach Sayed — Fitness Coaching Website",
+  desc: "A personal fitness coach landing page built with React and Tailwind CSS, showcasing training programs, body transformation results, and online coaching services.",
+  tags: ["React", "Tailwind CSS", "Vercel"],
+  image: "/images/sayed.png",
+  github: "https://github.com/youssef-1999/captain-sayed",
+  demo: "https://captain-sayed.vercel.app/",
 },
 {
   title: "Coach Akram — Fitness Coaching Website",
