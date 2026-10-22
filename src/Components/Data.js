@@ -1,5 +1,21 @@
 export const projects = [
 {
+  title: "Nakfeek — Saudian Real Estate Development Website",
+  desc: "A bilingual (English/Arabic) corporate website for Nakfeek, a residential and investment real estate developer in Riyadh, Saudi Arabia. Built with React, Vite, and Tailwind CSS, it features an elegant dark-and-gold design, full RTL layout switching with i18next, sections for the company's values, projects, investments, and partners, a 'Book a Visit' call to action, and a floating WhatsApp contact button.",
+  tags: ["React", "Vite", "Tailwind CSS", "i18next", "RTL"],
+  image: "/images/nakfeek.png",
+  github: "",
+  demo: "https://nakfeek-sa.com",
+},
+{
+  title: "Coach Adham — Personal Trainer Website",
+  desc: "A bold, animated personal brand website for Adham Elagouz, a personal trainer and nutrition coach in Alexandria, Egypt. Built with React, Vite, and Tailwind CSS, it features a cinematic intro loader, Framer Motion page animations, Lenis smooth scrolling, a Swiper before-and-after client results slider, sections for the coach's philosophy, method, and services, and direct WhatsApp booking for in-person and online coaching.",
+  tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Swiper", "Lenis"],
+  image: "/images/adham.png",
+  github: "",
+  demo: "https://coachadham.vercel.app/",
+},
+{
   title: "Contact UI — Contacts App",
   desc: "A clean contacts app interface built with Flutter and Dart, featuring a contact list, contact details, and a responsive mobile UI.",
   tags: ["Flutter", "Dart", "Material UI", "Android"],
