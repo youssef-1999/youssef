@@ -9,7 +9,6 @@ const Home = lazy(() => import("./Pages/Home"));
 const About = lazy(() => import("./Pages/About"));
 const Projects = lazy(() => import("./Pages/Projects"));
 const Testimonials = lazy(() => import("./Pages/Testimonials"));
-const Certificates = lazy(() => import("./Pages/Certificates"));
 const Contact = lazy(() => import("./Pages/Contact"));
 const ProfessionalCertificates = lazy(() =>
   import("./Pages/ProfessionalCertificates")
@@ -26,7 +25,7 @@ const App = () => {
  useEffect(() => {
     const timer = setTimeout(() => {
       setShowIntro(false);
-    }, 5000); 
+    }, 4000); 
 
     return () => clearTimeout(timer);
   }, []);
@@ -51,6 +50,11 @@ const App = () => {
             <About />
           </Suspense>
         </section>
+        <section id="projects">
+          <Suspense fallback={<SectionLoader />}>
+            <Projects />
+          </Suspense>
+        </section>
 
         <section id="testimonials">
           <Suspense fallback={<SectionLoader />}>
@@ -58,17 +62,8 @@ const App = () => {
           </Suspense>
         </section>
 
-        <section id="certificates">
-          <Suspense fallback={<SectionLoader />}>
-            <Certificates />
-          </Suspense>
-        </section>
+       
 
-        <section id="projects">
-          <Suspense fallback={<SectionLoader />}>
-            <Projects />
-          </Suspense>
-        </section>
 
         <section id="professionalcertificates">
           <Suspense fallback={<SectionLoader />}>

@@ -7,9 +7,8 @@ function Navbar() {
   const menuItems = [
     { name: "Home", path: "home" },
     { name: "About", path: "about" },
-    { name: "Testimonials", path: "testimonials" },
-    { name: "Certificates", path: "certificates" },
     { name: "Projects", path: "projects" },
+    { name: "Testimonials", path: "testimonials" },
     { name: "Professional Certificates", path: "professionalcertificates" },
     { name: "Contact", path: "contact" },
   ];
@@ -54,7 +53,7 @@ function Navbar() {
             Contact
           </a>
           <a
-  href="/YOUSSEF_ABD_EL_Baky_CV.pdf"
+  href="/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf"
   download
   className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 
              hover:bg-indigo-500 hover:text-white transition"
@@ -105,7 +104,7 @@ function Navbar() {
             Contact
           </a>
           <a
-  href="/cv.pdf"
+  href="/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf"
   download
   className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 
              hover:bg-indigo-500 hover:text-white transition"
