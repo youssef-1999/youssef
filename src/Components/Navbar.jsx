@@ -21,8 +21,23 @@ function Navbar() {
         backdrop-blur-md bg-black/30 shadow-xl transition"
       >
         {/* Logo */}
-        <ScrollLink to="home" smooth={true} duration={500} className="mr-4 cursor-pointer">
-          <img src="/images/y.png" alt="Logo" className="w-10 h-10" loading="lazy"/>
+        <ScrollLink
+          to="home"
+          smooth={true}
+          duration={500}
+          aria-label="Youssef Abd El Baky – back to top"
+          className="group mr-4 cursor-pointer flex items-center h-10 select-none"
+        >
+          <span
+            className="text-[28px] font-black italic leading-none tracking-tighter pr-[0.12em]
+                       bg-clip-text text-transparent
+                       bg-[linear-gradient(180deg,#ffb347_0%,#ff6a3d_25%,#ff3d8b_50%,#b43dff_75%,#3d7bff_100%)]
+                       drop-shadow-[0_0_10px_rgba(255,61,139,0.35)]
+                       transition-all duration-300
+                       group-hover:drop-shadow-[0_0_16px_rgba(255,61,139,0.7)] group-hover:scale-105"
+          >
+            YA
+          </span>
         </ScrollLink>
 
         {/* Desktop Menu */}
