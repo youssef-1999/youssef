@@ -66,7 +66,7 @@ export default function ProfessionalCertificates() {
   ];
 
   return (
-    <section className="bg-black py-28 text-white relative">
+    <section className="bg-ink py-28 text-gray-100 relative">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Header */}

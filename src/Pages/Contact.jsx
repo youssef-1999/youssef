@@ -3,12 +3,12 @@ import ReviewForm from "../Components/ReviewForm";
 
 export default function Contact() {
   return (
-    <>
+    <div className="bg-ink-2 text-gray-100">
     <ReviewForm/>
-    <section className="relative py-24  text-black overflow-hidden">
+    <section className="relative py-24 overflow-hidden">
       
       {/* Background Glow */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/10 via-pink-500/5 to-black pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/10 via-pink-500/5 to-transparent pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto px-6 text-center">
         
@@ -18,7 +18,7 @@ export default function Contact() {
         </h2>
 
         {/* Subtitle */}
-        <p className="mt-4 text-gray-700 max-w-2xl mx-auto text-lg leading-relaxed">
+        <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
           I’m currently open to Full Stack Developer roles, freelance projects,
           and long-term collaborations. Let’s build something impactful.
         </p>
@@ -28,7 +28,9 @@ export default function Contact() {
 
           {/* Email */}
           <a
-            href="mailto:youssefabdelbaky4@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=youssefabdelbaky4@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 
                        hover:bg-indigo-700 transition font-medium shadow-lg shadow-indigo-600/20"
           >
@@ -85,6 +87,6 @@ export default function Contact() {
         </p>
       </div>
     </section>
-    </>
+    </div>
   );
 }

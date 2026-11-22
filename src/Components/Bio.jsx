@@ -1,15 +1,10 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import SplitText from "./SplitText";
 import TextType from "./TextType";
 import GradientText from "./GradientText";
 import BgVideo from "./BgVideo";
 
 function Bio() {
-  const handleAnimationComplete = () => {
-    console.log("All letters have animated!");
-  };
-
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center px-4 md:px-0 text-white">
       
@@ -22,7 +17,7 @@ function Bio() {
         animationSpeed={8}
         className="text-3xl md:text-5xl font-extrabold tracking-tight z-10 relative"
       >
-        Hello! I'm Youssef Abd El Baki
+        Hello! I'm Youssef Abd El Baky
       </GradientText>
 
       <SplitText
@@ -37,7 +32,6 @@ function Bio() {
         threshold={0.1}
         rootMargin="-100px"
         textAlign="center"
-        onLetterAnimationComplete={handleAnimationComplete}
       />
 
       <p className="text-lg md:text-xl mt-6 text-gray-300 z-10 relative">
@@ -46,7 +40,7 @@ function Bio() {
             "FullStack React | Angular | Laravel  | PHP Developer",
             "Computer Engineer",
             "Software Engineer",
-            "Network Engineer",
+            "Problem Solver",
           ]}
           typingSpeed={75}
           pauseDuration={1500}
@@ -58,9 +52,9 @@ function Bio() {
       {/* Buttons */}
       <div className="mt-12 flex flex-col sm:flex-row justify-center gap-8 z-10 relative">
         
-        {/* Let's Work Together */}
+        {/* Contact Me */}
         <a
-          href="tel:+201123683549"
+          href="#contact"
           className="group relative px-12 py-5 text-white font-medium text-lg tracking-wide
                      before:absolute before:inset-0 before:rounded-full 
                      before:bg-gradient-to-r before:from-purple-600 before:to-pink-600 
@@ -71,7 +65,7 @@ function Bio() {
                      hover:text-white
                      overflow-hidden"
         >
-          <span className="relative z-10">Call me Now</span>
+          <span className="relative z-10">Contact Me</span>
           <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-purple-600 to-pink-600 
                           -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out" />
         </a>

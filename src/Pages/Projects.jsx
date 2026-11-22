@@ -141,7 +141,7 @@ const Projects = () => {
   const remaining = filtered.length - shown.length;
 
   return (
-    <section className="relative w-full py-24 px-6 md:px-12 overflow-hidden bg-black">
+    <section className="relative w-full py-24 px-6 md:px-12 overflow-hidden bg-ink">
       <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-purple-600/10 blur-3xl" />
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -152,7 +152,7 @@ const Projects = () => {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-100 tracking-tight">
             Featured{" "}
             <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Projects

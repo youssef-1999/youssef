@@ -51,13 +51,13 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
 
   return (
     <section className="w-full max-w-2xl mx-auto px-4 py-12">
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
+      <div className="rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-xl p-6 shadow-lg md:p-8">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">
+          <h2 className="text-2xl font-bold text-gray-100">
             Leave a Review
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-400">
             We would love to hear your feedback.
           </p>
         </div>
@@ -76,7 +76,7 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
           <div>
             <label
               htmlFor="name"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-medium text-gray-300"
             >
               Your Name
             </label>
@@ -87,13 +87,13 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
               type="text"
               required
               placeholder="Enter your name"
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-black focus:ring-2 focus:ring-black/10"
+              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
 
           {/* Rating */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium text-gray-300">
               Your Rating
             </label>
 
@@ -106,7 +106,7 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
                   className={`text-3xl transition ${
                     star <= rating
                       ? "text-yellow-400"
-                      : "text-gray-300 hover:text-yellow-300"
+                      : "text-gray-600 hover:text-yellow-300"
                   }`}
                 >
                   ★
@@ -126,7 +126,7 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
           <div>
             <label
               htmlFor="review"
-              className="mb-2 block text-sm font-medium text-gray-700"
+              className="mb-2 block text-sm font-medium text-gray-300"
             >
               Your Review
             </label>
@@ -137,20 +137,20 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
               required
               rows="5"
               placeholder="Write your review..."
-              className="w-full resize-none rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-black focus:ring-2 focus:ring-black/10"
+              className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
 
           {/* Success */}
           {success && (
-            <div className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700">
+            <div className="rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-400">
               {success}
             </div>
           )}
 
           {/* Error */}
           {error && (
-            <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+            <div className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {error}
             </div>
           )}
@@ -159,7 +159,7 @@ console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-black px-6 py-3.5 font-medium text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-indigo-600 px-6 py-3.5 font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Submitting..." : "Submit Review"}
           </button>

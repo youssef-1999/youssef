@@ -12,6 +12,7 @@ function SimpleSwiper() {
         logos={techLogos}
         speed={80}
         fadeOut
+        fadeOutColor="#0b0b12"
         pauseOnHover
       />
       </section>

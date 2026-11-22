@@ -25,7 +25,7 @@ const fadeUp = {
 };
 
 const stats = [
-  { value: "3+", label: "Years of experience" },
+  { value: "5+", label: "Years of experience" },
   { value: "2", label: "Angular products owned end to end" },
   { value: "30+", label: "Projects built & deployed" },
   { value: "EN / AR", label: "Bilingual RTL-ready UIs" },
@@ -125,7 +125,7 @@ const experiences = [
 ];
 
 const SectionTitle = ({ icon: Icon, children }) => (
-  <h3 className="flex items-center gap-3 text-2xl md:text-3xl font-bold text-white mb-8">
+  <h3 className="flex items-center gap-3 text-2xl md:text-3xl font-bold text-gray-100 mb-8">
     <span className="grid place-items-center w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400">
       <Icon size={20} />
     </span>
@@ -135,7 +135,7 @@ const SectionTitle = ({ icon: Icon, children }) => (
 
 export default function About() {
   return (
-    <section className="relative bg-black text-white py-24 px-6 overflow-hidden">
+    <section className="relative bg-ink-2 text-gray-100 py-24 px-6 overflow-hidden">
       <div className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto">
@@ -213,7 +213,7 @@ export default function About() {
                 className="relative pl-8"
               >
                 <span
-                  className={`absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full ring-4 ring-black ${
+                  className={`absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full ring-4 ring-ink-2 ${
                     i === 0 ? "bg-indigo-400 shadow-[0_0_12px_4px_rgba(99,102,241,0.6)]" : "bg-indigo-600"
                   }`}
                 />

@@ -142,7 +142,7 @@ const Testimonials = () => {
   const [screenshot, setScreenshot] = useState(null);
 
   return (
-    <section className="relative w-full py-24 px-6 md:px-12 lg:px-24 bg-black overflow-hidden">
+    <section className="relative w-full py-24 px-6 md:px-12 lg:px-24 bg-ink-2 overflow-hidden">
       {/* Ambient glow */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-purple-600/10 blur-3xl" />
 
@@ -153,7 +153,7 @@ const Testimonials = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative text-center mb-16"
       >
-        <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+        <h2 className="text-4xl md:text-6xl font-bold text-gray-100 tracking-tight">
           What Clients{" "}
           <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
             Say About Me
