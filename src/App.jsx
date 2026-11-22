@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./Components/Navbar";
-import IntroVideo from "./Components/IntroVideo";
+import IntroLoader from "./Components/IntroLoader";
 import SimpleSwiper from "./Components/SimpleSwiper";
 import BotpressChat from "./Components/BotpressChat";
 import SocialSidebar from "./Components/SocialSidebar";
@@ -31,7 +31,7 @@ const App = () => {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <>{showIntro ? <IntroVideo/> : 
+    <>{showIntro ? <IntroLoader /> : 
      <div className="overflow-x-hidden">
       <Navbar />
       <SocialSidebar />

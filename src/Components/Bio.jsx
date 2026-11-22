@@ -34,7 +34,7 @@ function Bio() {
         textAlign="center"
       />
 
-      <p className="text-lg md:text-xl mt-6 text-gray-300 z-10 relative">
+      <div className="text-lg md:text-xl mt-6 text-gray-300 z-10 relative">
         <TextType
           text={[
             "FullStack React | Angular | Laravel  | PHP Developer",
@@ -47,7 +47,7 @@ function Bio() {
           showCursor={true}
           cursorCharacter="|"
         />
-      </p>
+      </div>
 
       {/* Buttons */}
       <div className="mt-12 flex flex-col sm:flex-row justify-center gap-8 z-10 relative">

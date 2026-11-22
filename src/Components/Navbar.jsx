@@ -1,5 +1,28 @@
 import React, { useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
+import { PHONE_URL, CV_URL } from "./contact";
+
+// "Contact" + "Download CV" buttons, shared by the desktop bar and the mobile menu
+function NavActions() {
+  return (
+    <>
+      <a
+        href={PHONE_URL}
+        className="bg-white hover:shadow-[0_0_30px_14px] shadow-[0_0_30px_7px] hover:shadow-white/50 shadow-white/50
+                   text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition duration-300"
+      >
+        Contact
+      </a>
+      <a
+        href={CV_URL}
+        download
+        className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition"
+      >
+        Download CV
+      </a>
+    </>
+  );
+}
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -62,20 +85,7 @@ function Navbar() {
 
         {/* Desktop Buttons */}
         <div className="hidden ml-14 md:flex items-center gap-4">
-          
-          <a href="tel:+201123683549" className="bg-white hover:shadow-[0_0_30px_14px] shadow-[0_0_30px_7px] 
-              hover:shadow-white/50 shadow-white/50 text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition duration-300">
-            Contact
-          </a>
-          <a
-  href="/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf"
-  download
-  className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 
-             hover:bg-indigo-500 hover:text-white transition"
->
-  Download CV
-</a>
-
+          <NavActions />
         </div>
 
         {/* Mobile Toggle */}
@@ -112,21 +122,7 @@ function Navbar() {
               {item.name}
             </ScrollLink>
           ))}
-
-         
-          <a href="tel:+201123683549" className="bg-white hover:shadow-[0_0_30px_14px] shadow-[0_0_30px_7px] 
-              hover:shadow-white/50 shadow-white/50 text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition duration-300">
-            Contact
-          </a>
-          <a
-  href="/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf"
-  download
-  className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 
-             hover:bg-indigo-500 hover:text-white transition"
->
-  Download CV
-</a>
-
+          <NavActions />
         </div>
       )}
     </nav>

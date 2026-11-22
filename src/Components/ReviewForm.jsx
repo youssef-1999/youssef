@@ -34,15 +34,9 @@ const ReviewForm = () => {
 
       setSuccess("Thank you! Your review has been submitted.");
       setRating(0);
-      console.log("SERVICE_ID:", import.meta.env.VITE_EMAILJS_SERVICE_ID);
-console.log("TEMPLATE_ID:", import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
-console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
       form.current.reset();
     } catch (err) {
       console.error(err);
-            console.log("SERVICE_ID:", import.meta.env.VITE_EMAILJS_SERVICE_ID);
-console.log("TEMPLATE_ID:", import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
-console.log("PUBLIC_KEY:", import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);

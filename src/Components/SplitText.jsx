@@ -23,17 +23,19 @@ const SplitText = ({
 }) => {
   const ref = useRef(null);
   const animationCompletedRef = useRef(false);
-  const [fontsLoaded, setFontsLoaded] = useState(false);
+  // Start as true when fonts are already loaded, so we skip an extra render
+  const [fontsLoaded, setFontsLoaded] = useState(() => document.fonts.status === 'loaded');
 
   useEffect(() => {
-    if (document.fonts.status === 'loaded') {
-      setFontsLoaded(true);
-    } else {
-      document.fonts.ready.then(() => {
-        setFontsLoaded(true);
-      });
-    }
-  }, []);
+    if (fontsLoaded) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) setFontsLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [fontsLoaded]);
 
   useGSAP(
     () => {
@@ -43,7 +45,7 @@ const SplitText = ({
       if (el._rbsplitInstance) {
         try {
           el._rbsplitInstance.revert();
-        } catch (_) {
+        } catch {
           /* ignore */
         }
         el._rbsplitInstance = null;
@@ -112,7 +114,7 @@ const SplitText = ({
         });
         try {
           splitInstance.revert();
-        } catch (_) {
+        } catch {
           /* ignore */
         }
         el._rbsplitInstance = null;

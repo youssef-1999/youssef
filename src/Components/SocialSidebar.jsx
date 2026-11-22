@@ -1,15 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone } from "lucide-react";
-import { FaLinkedinIn, FaGithub, FaTiktok, FaYoutube } from "react-icons/fa";
-
-const links = [
-  { label: "Email", href: "https://mail.google.com/mail/?view=cm&fs=1&to=youssefabdelbaky4@gmail.com", icon: Mail },
-  { label: "Call", href: "tel:+201123683549", icon: Phone },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/youssefabdelbaky/", icon: FaLinkedinIn },
-  { label: "GitHub", href: "https://github.com/youssef-1999", icon: FaGithub },
-  { label: "TikTok", href: "https://www.tiktok.com/@youssefabdelbaky0", icon: FaTiktok },
-  { label: "YouTube", href: "https://www.youtube.com/@youssefdeveloper", icon: FaYoutube },
-];
+import { CONTACT_LINKS, externalProps } from "./contact";
 
 const container = {
   hidden: {},
@@ -36,14 +26,13 @@ export default function SocialSidebar() {
                    bg-neutral-950/70 backdrop-blur-xl border border-white/10
                    shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
       >
-        {links.map(({ label, href, icon: Icon }) => {
-          const external = href.startsWith("http");
+        {CONTACT_LINKS.map(({ label, href, icon: Icon }) => {
           return (
             <motion.li key={label} variants={item} className="relative group">
               <a
                 href={href}
                 aria-label={label}
-                {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                {...externalProps(href)}
                 className="grid place-items-center w-8 h-8 md:w-10 md:h-10 rounded-full
                            text-gray-400 transition-all duration-300
                            hover:text-white hover:bg-indigo-600 hover:-translate-y-0.5

@@ -11,7 +11,7 @@ const letterBase =
   "block font-black italic leading-none tracking-tighter select-none px-[0.12em] " +
   "text-[34vw] sm:text-[26vw] md:text-[20rem]";
 
-function IntroVideo() {
+function IntroLoader() {
   return (
     <motion.div
       className="fixed inset-0 z-[100] grid place-items-center bg-ink overflow-hidden"
@@ -89,4 +89,4 @@ function IntroVideo() {
   );
 }
 
-export default IntroVideo;
+export default IntroLoader;

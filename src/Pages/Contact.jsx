@@ -1,5 +1,6 @@
-import { Mail, Linkedin, Github, Send, Youtube } from "lucide-react";
+import { Mail } from "lucide-react";
 import ReviewForm from "../Components/ReviewForm";
+import { EMAIL_URL, SOCIAL_LINKS, externalProps } from "../Components/contact";
 
 export default function Contact() {
   return (
@@ -28,9 +29,8 @@ export default function Contact() {
 
           {/* Email */}
           <a
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=youssefabdelbaky4@gmail.com"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={EMAIL_URL}
+            {...externalProps(EMAIL_URL)}
             className="group flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 
                        hover:bg-indigo-700 transition font-medium shadow-lg shadow-indigo-600/20"
           >
@@ -38,47 +38,19 @@ export default function Contact() {
             Email Me
           </a>
 
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/youssefabdelbaky/"
-            target="_blank"
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 
-                       hover:bg-white/10 transition font-medium"
-          >
-            <Linkedin size={18} />
-            LinkedIn
-          </a>
-
-          {/* GitHub */}
-          <a
-            href="https://github.com/youssef-1999"
-            target="_blank"
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 
-                       hover:bg-white/10 transition font-medium"
-          >
-            <Github size={18} />
-            GitHub
-          </a>
-
-          {/* TikTok */}
-          <a
-            href="https://www.tiktok.com/@youssefabdelbaky0"
-            target="_blank"
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 
-                       hover:bg-white/10 transition font-medium"
-          >
-            <Send size={18} />
-            TikTok
-          </a>
-          <a
-            href="https://www.youtube.com/@youssefdeveloper"
-            target="_blank"
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 
-                       hover:bg-white/10 transition font-medium"
-          >
-            <Youtube size={18} />
-            YouTube
-          </a>
+          {/* Social links */}
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              {...externalProps(href)}
+              className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20
+                         hover:bg-white/10 transition font-medium"
+            >
+              <Icon size={18} />
+              {label}
+            </a>
+          ))}
         </div>
 
         {/* Footer Line */}
