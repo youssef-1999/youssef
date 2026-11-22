@@ -3,6 +3,7 @@ import Navbar from "./Components/Navbar";
 import IntroVideo from "./Components/IntroVideo";
 import SimpleSwiper from "./Components/SimpleSwiper";
 import BotpressChat from "./Components/BotpressChat";
+import SocialSidebar from "./Components/SocialSidebar";
 
 // Lazy imports
 const Home = lazy(() => import("./Pages/Home"));
@@ -33,6 +34,7 @@ const App = () => {
     <>{showIntro ? <IntroVideo/> : 
      <div className="overflow-x-hidden">
       <Navbar />
+      <SocialSidebar />
 
       <main className="relative z-10">
 

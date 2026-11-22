@@ -29,6 +29,15 @@ export const projects = [
     demo: "https://nakfeek-sa.com",
   },
   {
+    title: "Tarkebat — Woodwork & Interior Decor",
+    desc: "Bilingual Arabic/English website for a Riyadh-based woodwork and interior decor company specializing in wooden doors, bedrooms and wardrobes, TV feature walls, and custom furniture. Built with Next.js featuring an elegant dark-and-gold design, full RTL support, a portfolio gallery, WhatsApp contact, and technical SEO with hreflang alternates on a custom domain.",
+    tags: ["Next.js", "React", "Tailwind CSS", "i18n / RTL", "SEO"],
+    category: ["client", "react"],
+    image: "/images/projects/tarkebat.png",
+    github: "",
+    demo: "https://tarkebatwood.com",
+  },
+  {
     title: "Coach Adham — Personal Trainer Website",
     desc: "Animated personal-brand website for an Alexandria-based trainer and nutrition coach, with a cinematic intro loader, Framer Motion page animations, Lenis smooth scrolling, a Swiper before-and-after results slider, and WhatsApp booking for in-person and online coaching.",
     tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Swiper", "Lenis"],
