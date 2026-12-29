@@ -55,7 +55,7 @@ export default function Contact() {
 
         {/* Footer Line */}
         <p className="mt-12 text-sm text-gray-500">
-          © {new Date().getFullYear()} Youssef Abdelbaky — FullStack Developer
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Youssef Abd El Baky — Senior Full Stack Engineer
         </p>
       </div>
     </section>

@@ -33,6 +33,26 @@
   }
 }
 
+/* Intro: fills the logo, then fades out and stops covering the page */
+@keyframes intro-out { 0%, 80% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes intro-fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro { animation: intro-out 1.5s ease-in-out forwards; }
+.intro-fill { animation: intro-fill 0.95s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+.intro-bar { animation: intro-bar 0.95s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+.skip-intro .intro { display: none; }
+
+@keyframes hero-rise { from { transform: translateY(24px); } to { transform: none; } }
+.hero-rise { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both; }
+.skip-intro .hero-rise { animation-delay: 0s; }
+
+@keyframes cursor-blink { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .hero-rise { animation: none; }
+}
+
 .animate-shine {
   animation: shine 3s ease-in-out infinite;
 }

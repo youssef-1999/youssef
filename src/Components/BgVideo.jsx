@@ -7,14 +7,17 @@ const edgeFade =
 
 function BgVideo() {
   // The video is large, so start it only after the page itself has finished loading
-  const [ready, setReady] = useState(() => document.readyState === 'complete')
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (ready) return
-    const onLoad = () => setReady(true)
-    window.addEventListener('load', onLoad)
-    return () => window.removeEventListener('load', onLoad)
-  }, [ready])
+    const start = () => setReady(true)
+    if (document.readyState === 'complete') {
+      const timer = setTimeout(start, 0)
+      return () => clearTimeout(timer)
+    }
+    window.addEventListener('load', start)
+    return () => window.removeEventListener('load', start)
+  }, [])
 
   return (
     <div

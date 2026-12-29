@@ -27,6 +27,7 @@ const ReviewForm = () => {
     }
 
     setLoading(true);
+    form.current.elements.time.value = new Date().toLocaleString();
 
     try {
       await emailjs.sendForm(
@@ -72,11 +73,7 @@ const ReviewForm = () => {
 
           {/* Hidden fields to match the Contact Us template placeholders */}
           <input type="hidden" name="title" value="New Review Submitted" />
-          <input
-            type="hidden"
-            name="time"
-            value={new Date().toLocaleString()}
-          />
+          <input type="hidden" name="time" />
 
           {/* Spam trap: invisible to people, tempting to bots */}
           <div className="hidden" aria-hidden="true">

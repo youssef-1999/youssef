@@ -1,6 +1,5 @@
 import React from "react";
 import { Mail, Download } from "lucide-react";
-import SplitText from "./SplitText";
 import TextType from "./TextType";
 import GradientText from "./GradientText";
 import BgVideo from "./BgVideo";
@@ -28,32 +27,22 @@ function Bio() {
         </p>
 
         <h1 className="mt-6">
-          <span className="block text-lg md:text-xl font-medium text-gray-300">Hi, I'm</span>
+          <span className="block text-lg md:text-xl font-medium text-gray-300">Hi, I'm{" "}</span>
           <GradientText
             colors={["#ffaa40", "#ff3d8b", "#9c40ff", "#ffaa40"]}
             animationSpeed={8}
             className="mt-1 text-[7.8vw] sm:text-6xl lg:text-5xl xl:text-6xl tracking-tight leading-[1.15] whitespace-nowrap lg:mx-0"
           >
-            <span className="block pb-[0.12em] font-extrabold">Youssef Abd El Baky</span>
+            <span className="block pb-[0.12em] font-extrabold">Youssef Abd El Baky{" "}</span>
           </GradientText>
           <span className="mt-2 block text-xl md:text-2xl font-semibold text-gray-100">
             Senior Full Stack Engineer
           </span>
         </h1>
 
-        <SplitText
-          text="I turn ideas into fast, beautiful products people enjoy using."
-          className="mt-5 max-w-xl text-2xl md:text-3xl font-semibold tracking-tight leading-snug"
-          delay={60}
-          duration={0.6}
-          ease="power3.out"
-          splitType="words"
-          from={{ opacity: 0, y: 24 }}
-          to={{ opacity: 1, y: 0 }}
-          threshold={0}
-          rootMargin="0px"
-          textAlign="inherit"
-        />
+        <p className="hero-rise mt-5 max-w-xl text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+          I turn ideas into fast, beautiful products people enjoy using.
+        </p>
 
         <p className="mt-4 max-w-xl text-base md:text-lg leading-relaxed text-gray-400">
           5+ years building online stores, dashboards, and bilingual English/Arabic platforms, from the
