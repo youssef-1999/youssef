@@ -8,7 +8,55 @@ export const projectCategories = [
   { id: "web", label: "HTML / JS" },
 ];
 
+// Optional "badge" replaces the default "Client Project" label on the card.
 export const projects = [
+  {
+    title: "Nelly & Joe (Pattron.shop) — PDF Sewing Patterns Store",
+    desc: "I built this store to help my mother, pattern designer Nelly, sell her work online and to give sewing studios and clothing factories ready-to-print PDF patterns. Bilingual Arabic/English storefront with 260+ patterns, one price for every size, Kashier card payments in EGP and USD, instant downloads, a custom admin dashboard, and a separate API backend.",
+    tags: ["Next.js", "React", "Kashier", "REST API", "i18n / RTL"],
+    category: ["react"],
+    badge: "Founder",
+    image: "/images/projects/pattron.jpg",
+    github: "",
+    demo: "https://pattron.shop/",
+    demoLabel: "Visit Store",
+  },
+  {
+    title: "PADI Gear — Diving Merchandise Store",
+    desc: "Complete UI/UX design and frontend for the PADI branded merchandise store, with an animated hero and shoppable product hotspots, size selection and add to cart, product search, wishlist, curated collections, and opt-in personalized suggestions.",
+    tags: ["UI/UX", "Next.js", "React", "E-commerce"],
+    category: ["client", "react"],
+    image: "/images/projects/padigear.png",
+    github: "",
+    demo: "https://padigear.stg.srrrvd.ai/",
+  },
+  {
+    title: "Otour — Omani High Perfumery",
+    desc: "Complete UI/UX design and frontend for an Omani perfume house: a bilingual English/Arabic store with a hero carousel, shopping by category and scent, new arrivals and best sellers, a currency selector, and a shopping bag.",
+    tags: ["UI/UX", "Next.js", "React", "E-commerce", "i18n / RTL"],
+    category: ["client", "react"],
+    image: "/images/projects/otour.png",
+    github: "",
+    demo: "https://otour.stg.srrrvd.ai/",
+  },
+  {
+    title: "VID-YO — Arabic Streaming Rentals",
+    desc: "Complete frontend for a bilingual English/Arabic platform for renting movies, series, and sports from multiple streaming services through one wallet, with interfaces for natural-language and voice search, loyalty points, challenges, and customized viewing profiles.",
+    tags: ["Next.js", "React", "i18n / RTL"],
+    category: ["client", "react"],
+    image: "/images/projects/vidyo.png",
+    github: "",
+    demo: "https://web.vid-yo.aws.pam-tech.com/",
+  },
+  {
+    title: "Marah World — Kids Learn & Play",
+    desc: "Resolved design and UI issues on a bilingual Arabic/English website for a safe, ad-free children's learning and entertainment platform, featuring animated characters, original stories, and family subscription plans.",
+    tags: ["Angular", "TypeScript", "SSG", "i18n / RTL"],
+    category: ["client", "angular"],
+    image: "/images/projects/marahworld.png",
+    github: "",
+    demo: "https://web.marahworld.pam-tech.com/",
+  },
   {
     title: "Markat.co — Marketplace Admin Dashboard",
     desc: "Enterprise marketplace admin dashboard built with Angular standalone components and OnPush change detection. Includes product catalog management, warehouse and geo-cascade systems, mandatory 2FA (TOTP / email OTP), promotional banners, and a bilingual English/Arabic RTL-aware interface on a layered model → serializer → repository → service architecture.",

@@ -9,7 +9,9 @@ import {
   Download,
   ExternalLink,
 } from "lucide-react";
-import { stats, skills, experiences } from "../Components/aboutData";
+import { stats, experiences } from "../Components/aboutData";
+import Skills from "../Components/Skills";
+import { CV_URL, CV_FILENAME } from "../Components/contact";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -48,7 +50,7 @@ export default function About() {
             Senior <span className="text-indigo-500">Full Stack</span> Engineer
           </h2>
           <p className="mt-4 flex items-center justify-center gap-2 text-gray-400">
-            <MapPin size={16} /> Cairo, Egypt · Angular · React · TypeScript · Laravel · PHP
+            <MapPin size={16} /> Cairo, Egypt · Angular · React · React Native · TypeScript · Laravel · PHP
           </p>
           <p className="mt-8 text-gray-300 text-lg leading-relaxed">
             I design, build, and ship production web applications end to end. I own two Angular admin
@@ -59,8 +61,8 @@ export default function About() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
-              href="/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf"
-              download
+              href={CV_URL}
+              download={CV_FILENAME}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 font-medium transition"
             >
               <Download size={18} /> Download CV
@@ -118,8 +120,21 @@ export default function About() {
                     <div>
                       <h4 className="text-xl font-semibold">{job.title}</h4>
                       <p className="text-indigo-400">
-                        {job.company} <span className="text-gray-500">· {job.type}</span>
+                        {job.url ? (
+                          <a
+                            href={job.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
+                          >
+                            {job.company} <ExternalLink size={14} />
+                          </a>
+                        ) : (
+                          job.company
+                        )}{" "}
+                        <span className="text-gray-500">· {job.type}</span>
                       </p>
+                      {job.companyNote && <p className="mt-1 text-sm text-gray-400">{job.companyNote}</p>}
                     </div>
                     <span className="text-sm text-gray-400 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">
                       {job.period}
@@ -149,31 +164,7 @@ export default function About() {
         {/* Skills */}
         <div className="mt-24">
           <SectionTitle icon={Code}>Core Technical Skills</SectionTitle>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {skills.map(({ icon: Icon, title, items }, i) => (
-              <motion.div
-                key={title}
-                custom={i}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <Icon size={18} className="text-indigo-400" />
-                  <h4 className="font-semibold">{title}</h4>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span key={item} className="text-xs px-2.5 py-1 rounded-md bg-white/5 text-gray-300">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <Skills />
         </div>
 
         {/* Education & Languages */}
@@ -194,6 +185,11 @@ export default function About() {
             <p className="mt-3 text-sm text-gray-400 leading-relaxed">
               Grade: Very Good · Graduation project: Online Examination System using React.js
             </p>
+            <div className="mt-5 border-t border-white/10 pt-5">
+              <p className="font-medium">El Quda American School</p>
+              <p className="text-indigo-400 text-sm">Alexandria, Egypt · 2009 – 2017</p>
+              <p className="mt-2 text-sm text-gray-400">GPA: 3.9</p>
+            </div>
           </motion.div>
 
           <motion.div

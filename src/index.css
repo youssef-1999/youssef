@@ -23,6 +23,16 @@
   animation: gradient-x 8s ease infinite;
 }
 
+.animate-gradient {
+  animation: gradient-x 8s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient {
+    animation: none;
+  }
+}
+
 .animate-shine {
   animation: shine 3s ease-in-out infinite;
 }

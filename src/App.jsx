@@ -2,11 +2,11 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./Components/Navbar";
 import IntroLoader from "./Components/IntroLoader";
 import SimpleSwiper from "./Components/SimpleSwiper";
-import BotpressChat from "./Components/BotpressChat";
 import SocialSidebar from "./Components/SocialSidebar";
+// Loaded up front (not lazy) so the hero is ready the moment the intro ends
+import Home from "./Pages/Home";
 
 // Lazy imports
-const Home = lazy(() => import("./Pages/Home"));
 const About = lazy(() => import("./Pages/About"));
 const Projects = lazy(() => import("./Pages/Projects"));
 const Testimonials = lazy(() => import("./Pages/Testimonials"));
@@ -39,9 +39,7 @@ const App = () => {
       <main className="relative z-10">
 
         <section id="home">
-          <Suspense fallback={<SectionLoader />}>
-            <Home />
-          </Suspense>
+          <Home />
         </section>
 
         <SimpleSwiper/>
@@ -78,7 +76,6 @@ const App = () => {
             <Contact />
           </Suspense>
         </section>
-        <BotpressChat/>
 
       </main>
     </div>}

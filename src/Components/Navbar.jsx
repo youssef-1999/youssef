@@ -1,24 +1,38 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
-import { PHONE_URL, CV_URL } from "./contact";
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
+import { Download, Mail, Menu, X } from "lucide-react";
+import { EMAIL_URL, CV_URL, CV_FILENAME, externalProps } from "./contact";
 
-// "Contact" + "Download CV" buttons, shared by the desktop bar and the mobile menu
+const MENU_ITEMS = [
+  { name: "About", path: "about" },
+  { name: "Projects", path: "projects" },
+  { name: "Testimonials", path: "testimonials" },
+  { name: "Certificates", path: "professionalcertificates" },
+  { name: "Contact", path: "contact" },
+];
+
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400";
+
+// "Download CV" + "Hire Me", shared by the desktop bar and the mobile menu
 function NavActions() {
   return (
     <>
       <a
-        href={PHONE_URL}
-        className="bg-white hover:shadow-[0_0_30px_14px] shadow-[0_0_30px_7px] hover:shadow-white/50 shadow-white/50
-                   text-black px-4 py-2 rounded-full text-sm font-medium hover:bg-slate-100 transition duration-300"
+        href={CV_URL}
+        download={CV_FILENAME}
+        className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium
+                    text-gray-300 transition hover:bg-white/10 hover:text-white ${focusRing}`}
       >
-        Contact
+        <Download size={16} /> Download CV
       </a>
       <a
-        href={CV_URL}
-        download
-        className="px-4 py-2 rounded-full border border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition"
+        href={EMAIL_URL}
+        {...externalProps(EMAIL_URL)}
+        className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-linear-to-r from-purple-600 to-pink-600
+                    px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 ${focusRing}`}
       >
-        Download CV
+        <Mail size={16} /> Hire Me
       </a>
     </>
   );
@@ -26,105 +40,132 @@ function NavActions() {
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
 
-  const menuItems = [
-    { name: "Home", path: "home" },
-    { name: "About", path: "about" },
-    { name: "Projects", path: "projects" },
-    { name: "Testimonials", path: "testimonials" },
-    { name: "Professional Certificates", path: "professionalcertificates" },
-    { name: "Contact", path: "contact" },
-  ];
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  // Only the desktop links track the scroll position; the mobile menu reuses the result
+  const linkProps = ({ path }) => ({
+    to: path,
+    href: `#${path}`,
+    smooth: true,
+    duration: 500,
+    "aria-current": active === path ? "true" : undefined,
+  });
 
   return (
-    <nav className="w-full flex justify-center px-4 py-4 fixed top-0 z-50">
+    <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div
-        className="flex items-center border mx-4 max-md:w-full max-md:justify-between
-        border-slate-700 px-6 py-4 rounded-full text-white text-sm
-        backdrop-blur-md bg-black/30 shadow-xl transition"
+        className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 pl-6 pr-3
+                    text-white shadow-xl backdrop-blur-xl transition-all duration-300
+                    ${scrolled || mobileOpen ? "bg-neutral-950/85 py-1.5" : "bg-neutral-950/40 py-3"}`}
       >
         {/* Logo */}
         <ScrollLink
           to="home"
+          href="#home"
           smooth={true}
           duration={500}
+          onClick={() => setMobileOpen(false)}
           aria-label="Youssef Abd El Baky – back to top"
-          className="group mr-4 cursor-pointer flex items-center h-10 select-none"
+          className={`group flex h-10 cursor-pointer select-none items-center rounded-md ${focusRing}`}
         >
           <span
             className="text-[28px] font-black italic leading-none tracking-tighter pr-[0.12em]
                        bg-clip-text text-transparent
                        bg-[linear-gradient(180deg,#ffb347_0%,#ff6a3d_25%,#ff3d8b_50%,#b43dff_75%,#3d7bff_100%)]
-                       drop-shadow-[0_0_10px_rgba(255,61,139,0.35)]
-                       transition-all duration-300
-                       group-hover:drop-shadow-[0_0_16px_rgba(255,61,139,0.7)] group-hover:scale-105"
+                       transition-transform duration-300 group-hover:scale-105"
           >
             YA
           </span>
         </ScrollLink>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-          {menuItems.map((item) => (
-            <ScrollLink
-              key={item.name}
-              to={item.path}
-              smooth={true}
-              duration={500}
-              className="relative overflow-hidden h-7 px-3 group transition-all duration-300 text-gray-300 hover:text-white cursor-pointer"
-            >
-              <span className="block group-hover:-translate-y-full transition-transform duration-300">
-                {item.name}
-              </span>
-              <span className="absolute inset-0 flex items-center justify-center text-pink-400 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                {item.name}
-              </span>
-            </ScrollLink>
+        {/* Desktop links */}
+        <ul className="hidden items-center lg:flex">
+          {MENU_ITEMS.map((item) => (
+            <li key={item.path}>
+              <ScrollLink
+                {...linkProps(item)}
+                spy={true}
+                offset={-90}
+                onSetActive={() => setActive(item.path)}
+                onSetInactive={() => setActive((cur) => (cur === item.path ? "" : cur))}
+                className={`relative block cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors ${focusRing} ${
+                  active === item.path ? "text-white" : "text-gray-400 hover:text-white"
+                }`}
+              >
+                {active === item.path && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-inset ring-white/10"
+                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                  />
+                )}
+                <span className="relative">{item.name}</span>
+              </ScrollLink>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Desktop Buttons */}
-        <div className="hidden ml-14 md:flex items-center gap-4">
+        <div className="hidden items-center gap-1 lg:flex">
           <NavActions />
         </div>
 
-        {/* Mobile Toggle */}
+        {/* Mobile toggle */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-gray-300"
+          type="button"
+          onClick={() => setMobileOpen((open) => !open)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full text-gray-200 transition hover:bg-white/10 lg:hidden ${focusRing}`}
         >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="absolute top-24 left-0 bg-black/90 w-full flex flex-col items-center gap-4 py-6 text-base text-white">
-          {menuItems.map((item) => (
-            <ScrollLink
-              key={item.name}
-              to={item.path}
-              smooth={true}
-              duration={500}
-              onClick={() => setMobileOpen(false)}
-              className="hover:text-pink-400 transition font-medium cursor-pointer"
-            >
-              {item.name}
-            </ScrollLink>
-          ))}
-          <NavActions />
-        </div>
-      )}
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="mt-3 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-3xl border border-white/10 bg-neutral-950/95 p-3
+                       text-white shadow-2xl backdrop-blur-xl lg:hidden"
+          >
+            <ul>
+              {MENU_ITEMS.map((item) => (
+                <li key={item.path}>
+                  <ScrollLink
+                    {...linkProps(item)}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block cursor-pointer rounded-2xl px-4 py-3.5 text-lg font-medium transition-colors ${focusRing} ${
+                      active === item.path ? "bg-white/10 text-white" : "text-gray-300 hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    {item.name}
+                  </ScrollLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <NavActions />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

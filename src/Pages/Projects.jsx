@@ -46,6 +46,8 @@ function ProjectImage({ src, alt, eager }) {
 }
 
 function ProjectCard({ project, index }) {
+  const badge = project.badge || (project.category.includes("client") && "Client Project");
+
   return (
     <motion.article
       layout
@@ -62,9 +64,9 @@ function ProjectCard({ project, index }) {
       <ProjectImage src={project.image} alt={project.title} eager={index < 3} />
 
       <div className="flex flex-col flex-1 p-6">
-        {project.category.includes("client") && (
+        {badge && (
           <span className="self-start mb-3 text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
-            Client Project
+            {badge}
           </span>
         )}
         <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>

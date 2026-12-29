@@ -7,7 +7,9 @@ export const PHONE = "+201123683549";
 
 export const EMAIL_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
 export const PHONE_URL = `tel:${PHONE}`;
-export const CV_URL = "/Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf";
+export const CV_URL = "/Youssef_Abdel_Baky_Senior_Full_Stack_CV-updated.pdf";
+// File name visitors get when they download the CV
+export const CV_FILENAME = "Youssef_Abdel_Baky_Senior_Full_Stack_CV.pdf";
 
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/youssefabdelbaky/", icon: FaLinkedinIn },

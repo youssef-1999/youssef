@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, Network, Cloud, ShieldCheck } from "lucide-react";
+import { Award, GraduationCap, Network } from "lucide-react";
+import { training } from "../Components/aboutData";
 
 export default function ProfessionalCertificates() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -12,21 +13,21 @@ export default function ProfessionalCertificates() {
       color: "text-blue-500",
       items: [
         {
-          title: "CCNA",
-          issuer: "Cisco",
+          title: "CCNA Training (32 hours)",
+          issuer: "Black Horse Courses",
           year: "2023",
           image: "/images/certificates/ccna.jpg",
         },
         {
-          title: "MCSA",
-          issuer: "Microsoft",
+          title: "MCSA Training (32 hours)",
+          issuer: "Black Horse Courses",
           year: "2023",
           image: "/images/certificates/mcsa.jpg",
         },
         {
-          title: "Cloud Fundamentals",
-          issuer: "Cisco",
-          year: "2023",
+          title: "Cloud Course",
+          issuer: "Black Horse Courses",
+          year: "2025",
           image: "/images/certificates/cloud.jpg",
         },
       ],
@@ -43,23 +44,10 @@ export default function ProfessionalCertificates() {
           image: "/images/certificates/echoes.png",
         },
         {
-          title: "Frontend Diploma",
+          title: "Full Stack Web Development Diploma",
           issuer: "Route Academy",
           year: "2024",
           image: "/images/certificates/route.jpeg",
-        },
-      ],
-    },
-    {
-      category: "Military Training",
-      icon: <ShieldCheck size={20} />,
-      color: "text-green-500",
-      items: [
-        {
-          title: "Military Technical Certificate",
-          issuer: "Third Field Army",
-          year: "2021",
-          image: "/images/certificates/army.jpg",
         },
       ],
     },
@@ -80,11 +68,26 @@ export default function ProfessionalCertificates() {
         </motion.h2>
 
         <p className="text-gray-400 text-center max-w-2xl mx-auto mb-16 text-lg">
-          Verified certifications in Frontend Development, Networking, Cloud,
-          and Military Technical Training.
+          Diplomas, training, and certificates in software development, networking,
+          cloud, and military service.
         </p>
 
         <div className="space-y-16">
+
+          {/* Diplomas & training (no certificate image) */}
+          <div>
+            <h3 className="mb-6 flex items-center gap-3 text-2xl font-semibold text-pink-400">
+              <GraduationCap size={20} /> Diplomas & Training
+            </h3>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {training.map(({ title, issuer }) => (
+                <li key={title} className="rounded-xl border border-white/10 bg-neutral-900 p-5">
+                  <p className="text-lg font-semibold">{title}</p>
+                  <p className="mt-1 text-sm text-gray-400">{issuer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {certifications.map((group, i) => (
             <div key={i}>

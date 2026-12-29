@@ -8,7 +8,8 @@ const edgeFade =
 function BgVideo() {
   return (
     <div
-      className="absolute inset-0 w-full h-full -z-10 pointer-events-none"
+      aria-hidden="true"
+      className="w-full max-w-xl mx-auto aspect-video lg:max-w-none lg:scale-110 pointer-events-none"
       style={{ maskImage: edgeFade, WebkitMaskImage: edgeFade }}
     >
       <video
@@ -16,7 +17,7 @@ function BgVideo() {
         autoPlay
         muted
         playsInline
-        className="w-full h-full object-contain opacity-80"
+        className="w-full h-full object-contain"
       />
     </div>
   )

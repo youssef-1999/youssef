@@ -1,4 +1,4 @@
-import { Code, Layers, Server, Palette, Wrench, Search } from "lucide-react";
+import { Code, Layers, Server, Palette, Wrench, Search, Database } from "lucide-react";
 
 // Content for the About section — edit your stats, skills and experience here.
 
@@ -9,31 +9,41 @@ export const stats = [
   { value: "EN / AR", label: "Bilingual RTL-ready UIs" },
 ];
 
+// Highlighted tiles at the top of the skills section (names must exist in techIcons.js)
+export const coreStack = [
+  "Angular", "React.js", "Next.js", "React Native", "TypeScript", "Laravel", "PHP", "Tailwind CSS",
+];
+
 export const skills = [
   {
     icon: Code,
     title: "Frontend",
-    items: ["TypeScript", "JavaScript (ES6+)", "Angular", "RxJS", "React.js", "Vite", "HTML5", "CSS3"],
+    items: ["TypeScript", "JavaScript (ES6+)", "Angular", "RxJS", "Reactive Forms", "React.js", "Next.js", "React Native", "Vite", "HTML5", "CSS3"],
   },
   {
     icon: Layers,
     title: "Architecture",
-    items: ["Component-driven design", "State machines", "Modular features", "i18n & RTL systems", "SPA performance"],
+    items: ["Component-driven design", "State machines", "Modular features", "i18n & RTL systems", "SPA performance", "Data contracts"],
   },
   {
     icon: Server,
     title: "Backend & APIs",
-    items: ["Laravel", "PHP", "Laravel Sanctum", "Firebase", "REST APIs", "TOTP / Email OTP"],
+    items: ["Laravel", "PHP", "Laravel Sanctum", "Firebase", "REST API design", "TOTP / Email OTP", "HMAC tokens"],
   },
   {
     icon: Palette,
     title: "UI & Motion",
-    items: ["Tailwind CSS", "Material UI", "Bootstrap", "Framer Motion", "Lenis", "Swiper", "i18next"],
+    items: ["Tailwind CSS", "Material UI", "Bootstrap", "Flowbite", "Framer Motion", "Lenis", "Swiper", "i18next", "Responsive design", "Web accessibility"],
+  },
+  {
+    icon: Database,
+    title: "Forms & Data",
+    items: ["React Hook Form", "Zod", "Formik", "Yup", "Axios", "React Router", "MUI DataGrid"],
   },
   {
     icon: Wrench,
-    title: "Forms, Data & Tools",
-    items: ["React Hook Form", "Zod", "Formik", "Yup", "Axios", "Git", "Jira", "Postman", "Vercel", "cPanel"],
+    title: "DevOps & Tools",
+    items: ["Git", "GitHub", "Bitbucket", "Vercel", "cPanel / Apache", "Hostinger", "DNS & custom domains", "Postman", "Jira", "Agile / Scrum", "Code review"],
   },
   {
     icon: Search,
@@ -47,14 +57,35 @@ export const experiences = [
     period: "Feb 2026 – Present",
     title: "Senior Full Stack Engineer",
     company: "Pan Arab Media",
+    // Shown under the company name: about the company, not my own work
+    companyNote: "The first team to launch Watch iT, delivering the first version of the streaming platform.",
     type: "Full-time · Remote",
-    tags: ["Angular", "TypeScript", "RxJS", "Tailwind CSS", "Laravel"],
+    tags: ["Angular", "Next.js", "React", "TypeScript", "RxJS", "Tailwind CSS", "Laravel"],
     points: [
       "Own two Angular admin dashboard products end to end — Markat.co marketplace dashboard and Sahla shop management system — built on standalone components, OnPush change detection, and RxJS.",
+      "Delivered the complete UI/UX and frontend for two Next.js e-commerce storefronts: PADI Gear (diving merchandise) and Otour (Omani perfumery, bilingual English/Arabic).",
+      "Built the complete Next.js frontend for VID-YO, a bilingual platform for renting Arabic movies, series, and sports from multiple streaming services through one wallet.",
+      "Resolved design and UI issues on Marah World, a bilingual Angular learning and entertainment platform for children.",
       "Architected mandatory two-factor authentication (TOTP and email OTP) with typed service methods, QR-code enrollment, and a discriminated-union UI state machine.",
       "Shipped AI-powered features, including asynchronous image enhancement with polling and Web Speech API voice input for product catalog forms.",
       "Established a bilingual English/Arabic, RTL-aware UI system using Tailwind logical properties and a flat-key i18n architecture shared across both products.",
       "Delivered feature modules for warehouses, geographic cascades, banners, collections, roles & permissions, and CMS settings — partnering with backend engineers on REST API data contracts.",
+    ],
+  },
+  {
+    period: "2023 – Present",
+    title: "Founder & Full Stack Engineer",
+    company: "Nelly & Joe",
+    url: "https://pattron.shop/",
+    type: "Own Product",
+    tags: ["Next.js", "React", "REST API", "Kashier", "Hostinger", "i18n / RTL"],
+    points: [
+      "Founded pattron.shop to turn the hand-drawn work of my mother, pattern designer Nelly, into an online business that also serves sewing studios and clothing factories.",
+      "Built the bilingual Arabic/English, RTL-aware Next.js storefront end to end, selling 260+ digital patterns with instant file delivery after payment.",
+      "Built the admin dashboard that runs the store (products, collections, per-model pricing, and orders) and the customer area where buyers re-download their purchases.",
+      "Integrated the Kashier payment gateway for card payments in EGP and USD, wired to order records and secure file delivery.",
+      "Built a separate API backend for pricing and catalog data, and deployed the platform on Hostinger with its custom domain and DNS.",
+      "Launched a custom-pattern service (send a design, get the pattern in 24 hours) and run the brand's social pages with an automated content pipeline.",
     ],
   },
   {
@@ -93,6 +124,18 @@ export const experiences = [
     ],
   },
   {
+    period: "2022 – 2024",
+    title: "Head of Systems Department (First Lieutenant)",
+    company: "Egyptian Armed Forces",
+    type: "Military Service",
+    tags: ["Desktop Applications", "Programming", "Team Leadership"],
+    points: [
+      "Responsible for all desktop applications used across the division.",
+      "Led the systems department for two years, in charge of all programming-related work.",
+      "Received a certificate of appreciation for dedication and highly efficient performance.",
+    ],
+  },
+  {
     period: "Feb 2022 – Aug 2022",
     title: "Frontend Developer Trainee",
     company: "New Horizon",
@@ -100,4 +143,15 @@ export const experiences = [
     tags: ["HTML", "CSS", "JavaScript", "React"],
     points: ["Developed interactive, responsive web applications with HTML, CSS, JavaScript, and React."],
   },
+];
+
+// Diplomas and training shown above the certificate images
+export const training = [
+  { title: "React Native Diploma", issuer: "Route" },
+  { title: "Flutter Diploma", issuer: "Route" },
+  {
+    title: "ITIDA Gigs Freelancing Program",
+    issuer: "3 months · Client communication, proposals, pricing, project management",
+  },
+  { title: "Certificate of Appreciation", issuer: "Egyptian Armed Forces · 2022 – 2024" },
 ];
