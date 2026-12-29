@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { coreStack, skills } from "./aboutData";
+import { Sparkles } from "lucide-react";
+import { aiTools, coreStack, skills } from "./aboutData";
 import { techIcons } from "./techIcons";
 
 const reveal = (i) => ({
@@ -49,6 +50,30 @@ export default function Skills() {
           <CoreTile key={name} name={name} index={i} />
         ))}
       </ul>
+
+      {/* AI-assisted development */}
+      <motion.div
+        {...reveal(0)}
+        className="mt-5 flex flex-col gap-5 rounded-2xl border border-pink-500/30 bg-linear-to-r from-indigo-500/10 to-pink-500/10 p-6
+                   lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div className="flex items-start gap-4">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-indigo-500 to-pink-500 text-white">
+            <Sparkles size={19} />
+          </span>
+          <div>
+            <h4 className="text-lg font-semibold">AI-Assisted Development</h4>
+            <p className="mt-1 max-w-xl leading-relaxed text-gray-300">
+              I use AI agents to ship faster, while I own the architecture, code review, and final quality.
+            </p>
+          </div>
+        </div>
+        <ul className="flex flex-wrap gap-2">
+          {aiTools.map((name) => (
+            <SkillChip key={name} name={name} />
+          ))}
+        </ul>
+      </motion.div>
 
       <div className="mt-5 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {skills.map(({ icon: Icon, title, items }, i) => (

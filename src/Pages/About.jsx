@@ -186,7 +186,7 @@ export default function About() {
               Grade: Very Good · Graduation project: Online Examination System using React.js
             </p>
             <div className="mt-5 border-t border-white/10 pt-5">
-              <p className="font-medium">El Quda American School</p>
+              <p className="font-medium">El Quds American School</p>
               <p className="text-indigo-400 text-sm">Alexandria, Egypt · 2009 – 2017</p>
               <p className="mt-2 text-sm text-gray-400">GPA: 3.9</p>
             </div>

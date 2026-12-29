@@ -14,6 +14,9 @@ export const coreStack = [
   "Angular", "React.js", "Next.js", "React Native", "TypeScript", "Laravel", "PHP", "Tailwind CSS",
 ];
 
+// AI tools I use in daily development
+export const aiTools = ["Claude", "ChatGPT", "Gemini"];
+
 export const skills = [
   {
     icon: Code,

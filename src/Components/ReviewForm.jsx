@@ -12,6 +12,12 @@ const ReviewForm = () => {
   const sendReview = async (e) => {
     e.preventDefault();
 
+    // Hidden field that only bots fill in: pretend it worked and send nothing
+    if (form.current.elements.website.value) {
+      setSuccess("Thank you! Your review has been submitted.");
+      return;
+    }
+
     setSuccess("");
     setError("");
 
@@ -29,6 +35,8 @@ const ReviewForm = () => {
         form.current,
         {
           publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+          blockHeadless: true,
+          limitRate: { id: "review-form", throttle: 60000 },
         }
       );
 
@@ -37,7 +45,11 @@ const ReviewForm = () => {
       form.current.reset();
     } catch (err) {
       console.error(err);
-      setError("Something went wrong. Please try again.");
+      setError(
+        err?.status === 429
+          ? "Please wait a minute before sending another review."
+          : "Something went wrong. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -66,6 +78,11 @@ const ReviewForm = () => {
             value={new Date().toLocaleString()}
           />
 
+          {/* Spam trap: invisible to people, tempting to bots */}
+          <div className="hidden" aria-hidden="true">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+
           {/* Name */}
           <div>
             <label
@@ -80,6 +97,7 @@ const ReviewForm = () => {
               name="name"
               type="text"
               required
+              maxLength={80}
               placeholder="Enter your name"
               className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />
@@ -130,6 +148,7 @@ const ReviewForm = () => {
               name="message"
               required
               rows="5"
+              maxLength={2000}
               placeholder="Write your review..."
               className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />

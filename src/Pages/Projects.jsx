@@ -16,7 +16,7 @@ const cardVariants = {
   exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2 } },
 };
 
-function ProjectImage({ src, alt, eager }) {
+function ProjectImage({ src, alt }) {
   const [status, setStatus] = useState("loading");
 
   return (
@@ -32,7 +32,7 @@ function ProjectImage({ src, alt, eager }) {
         <img
           src={src}
           alt={alt}
-          loading={eager ? "eager" : "lazy"}
+          loading="lazy"
           decoding="async"
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}
@@ -61,7 +61,7 @@ function ProjectCard({ project, index }) {
                  hover:border-purple-500/40 hover:shadow-[0_20px_50px_-15px_rgba(139,92,246,0.35)]
                  transition-[border-color,box-shadow] duration-300"
     >
-      <ProjectImage src={project.image} alt={project.title} eager={index < 3} />
+      <ProjectImage src={project.image} alt={project.title} />
 
       <div className="flex flex-col flex-1 p-6">
         {badge && (

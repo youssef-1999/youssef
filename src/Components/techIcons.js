@@ -1,5 +1,5 @@
 import {
-  SiAngular, SiAxios, SiBitbucket, SiBootstrap, SiCpanel, SiCss3, SiDart, SiFirebase, SiFlutter, SiFramer, SiGit, SiGithub, SiHostinger,
+  SiAngular, SiClaude, SiGooglegemini, SiOpenai, SiAxios, SiBitbucket, SiBootstrap, SiCpanel, SiCss3, SiDart, SiFirebase, SiFlutter, SiFramer, SiGit, SiGithub, SiHostinger,
   SiHtml5, SiI18Next, SiJavascript, SiJira, SiLaravel, SiMui, SiNextdotjs, SiPhp, SiPostman, SiPython,
   SiReact, SiReacthookform, SiReactivex, SiReactrouter, SiSwiper, SiTailwindcss, SiTypescript, SiVercel, SiVite, SiZod,
 } from "react-icons/si";
@@ -41,6 +41,9 @@ export const techIcons = {
   Bitbucket: { icon: SiBitbucket, color: "#4c8dff" },
   Hostinger: { icon: SiHostinger, color: "#8c6bff" },
   "cPanel / Apache": { icon: SiCpanel, color: "#ff7a3d" },
+  Claude: { icon: SiClaude, color: "#e08562" },
+  ChatGPT: { icon: SiOpenai, color: "#ffffff" },
+  Gemini: { icon: SiGooglegemini, color: "#7ea6ff" },
   Flutter: { icon: SiFlutter, color: "#54c5f8" },
   Dart: { icon: SiDart, color: "#36b3e6" },
   Python: { icon: SiPython, color: "#ffd343" },

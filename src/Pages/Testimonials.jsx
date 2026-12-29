@@ -22,7 +22,7 @@ const featured = {
   name: "Cherif Badawi",
   role: "Founder & Technical Lead, Echoes Travel Tech Studio",
   text: "Youssef was an outstanding Frontend Developer Intern at Echoes Travel Tech Studio from April to July 2025. He consistently demonstrated professionalism, creativity, and a strong understanding of frontend technologies. Youssef quickly mastered React, independently integrated backend APIs with minimal guidance, and delivered clean, responsive, accessible, and user-friendly interfaces. He collaborated seamlessly with the team, took initiative on projects, accepted feedback constructively, and showed a true passion for learning. We greatly appreciated his contributions and wish him all the best in his future career!",
-  image: "/images/clients/cherif.png",
+  image: "/images/clients/cherif.webp",
 };
 
 const testimonials = [
@@ -30,37 +30,37 @@ const testimonials = [
     name: "Adham Elagouz",
     role: "Fitness Coach — Coach Adham",
     text: "الچو عامل شغل عالي اوي وبجد جامد اوي ❤️❤️❤️",
-    screenshot: "/images/testimonials/adham.jpeg",
+    screenshot: "/images/testimonials/adham.webp",
   },
   {
     name: "Mohamed",
     role: "Nakfeek Real Estate — KSA",
     text: "جاااامد اوي.. ماشاءالله ياصاحبي تسلم ايدك، بجد والله عالمي",
-    screenshot: "/images/testimonials/mohamed-ksa.jpeg",
+    screenshot: "/images/testimonials/mohamed-ksa.webp",
   },
   {
     name: "Amr Megahed",
     role: "Fitness Coach — Amr Gym",
     text: "الموقع تحفه حرفيًا. انبهرت بالنتيجة لأنه فاقل من أربع أيام كان جاهز وغير كده عنده الفكرة جاهزة. كل اللي عليك تكلمه بس وهو بيظبط كل حاجة وكرييتف جدًا. بجد شغل الراجل ده عالي أوي ويارب أشوفك أكبر حد في مجالك ❤️❤️",
-    image: "/images/clients/captain_amr.jpg",
+    image: "/images/clients/captain_amr.webp",
   },
   {
     name: "Akram Mohamed",
     role: "Fitness Coach",
     text: "ماشاء الله بروفيشنل و احسن مما اتوقع و سهوله في السكرول و ترتيب للحجات مريح للعين بجد ماشاء الله عليك يا چو شغل عاااااالي ❤️❤️❤️❤️",
-    image: "/images/clients/akram.jpeg",
+    image: "/images/clients/akram.webp",
   },
   {
     name: "Captain Beko",
     role: "Fitness Coach",
     text: "حبيبي يجو الشغل جامد جدا وانشاء الله هنكسر الدنيا تسلم علي الشغل ❤️‍🔥💪🏼",
-    image: "/images/clients/captain_beko.jpg",
+    image: "/images/clients/captain_beko.webp",
   },
   {
     name: "Mariam Ahmed",
     role: "Client",
     text: "Teslm awi y joe 👀🌸🌸 Gamel awi walhi w To7fa 3ash bgddd",
-    image: "/images/clients/client.png",
+    image: "/images/clients/client.webp",
   },
 ];
 

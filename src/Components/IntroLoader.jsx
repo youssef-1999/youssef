@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const GRADIENT =
   "linear-gradient(180deg, #ffb347 0%, #ff6a3d 25%, #ff3d8b 50%, #b43dff 75%, #3d7bff 100%)";
 
-const FILL_DURATION = 2.6; // seconds for the colors to fill the letters
+const FILL_DURATION = 0.95; // seconds for the colors to fill the letters
 
 const letterBase =
   "block font-black italic leading-none tracking-tighter select-none px-[0.12em] " +
@@ -17,7 +17,7 @@ function IntroLoader() {
       className="fixed inset-0 z-[100] grid place-items-center bg-ink overflow-hidden"
       initial={{ opacity: 1 }}
       animate={{ opacity: [1, 1, 0] }}
-      transition={{ duration: 4, times: [0, 0.88, 1], ease: "easeInOut" }}
+      transition={{ duration: 1.5, times: [0, 0.8, 1], ease: "easeInOut" }}
       aria-label="Loading"
       role="status"
     >
@@ -36,7 +36,7 @@ function IntroLoader() {
           className="relative"
           initial={{ scale: 0.92 }}
           animate={{ scale: [0.92, 1, 1.04] }}
-          transition={{ duration: 3.6, times: [0, 0.75, 1], ease: "easeOut" }}
+          transition={{ duration: 1.4, times: [0, 0.75, 1], ease: "easeOut" }}
         >
           {/* Outline (empty letters) */}
           <span
@@ -59,7 +59,7 @@ function IntroLoader() {
             }}
             initial={{ clipPath: "inset(100% 0 0 0)" }}
             animate={{ clipPath: "inset(0% 0 0 0)" }}
-            transition={{ duration: FILL_DURATION, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
+            transition={{ duration: FILL_DURATION, ease: [0.65, 0, 0.35, 1], delay: 0.1 }}
           >
             YA
           </motion.span>
@@ -70,7 +70,7 @@ function IntroLoader() {
           className="mt-2 text-xs sm:text-sm uppercase tracking-[0.5em] text-gray-400"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
+          transition={{ delay: 0.15, duration: 0.35 }}
         >
           Youssef Abd El Baky
         </motion.p>
@@ -81,7 +81,7 @@ function IntroLoader() {
             style={{ backgroundImage: "linear-gradient(90deg, #ffb347, #ff3d8b, #b43dff)" }}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: FILL_DURATION, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
+            transition={{ duration: FILL_DURATION, ease: [0.65, 0, 0.35, 1], delay: 0.1 }}
           />
         </div>
       </div>

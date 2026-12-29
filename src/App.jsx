@@ -21,17 +21,41 @@ const SectionLoader = () => (
     <span className="animate-pulse text-gray-400 text-sm">Loading...</span>
   </div>
 );
+const INTRO_KEY = "introSeen";
+const INTRO_MS = 1500;
+
+// Play the intro once per visit, and never for people who prefer reduced motion
+const shouldPlayIntro = () => {
+  try {
+    return (
+      !sessionStorage.getItem(INTRO_KEY) &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  } catch {
+    return false;
+  }
+};
+
 const App = () => {
-  const [showIntro, setShowIntro] = useState(true);
- useEffect(() => {
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro);
+
+  useEffect(() => {
+    if (!showIntro) return;
     const timer = setTimeout(() => {
       setShowIntro(false);
-    }, 4000); 
-
+      try {
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {
+        /* storage unavailable: the intro simply plays again next time */
+      }
+    }, INTRO_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [showIntro]);
+
+  // The page renders underneath the intro, so it is ready when the intro fades out
   return (
-    <>{showIntro ? <IntroLoader /> : 
+    <>
+      {showIntro && <IntroLoader />}
      <div className="overflow-x-hidden">
       <Navbar />
       <SocialSidebar />
@@ -78,8 +102,7 @@ const App = () => {
         </section>
 
       </main>
-    </div>}
-   
+    </div>
     </>
   );
 };
