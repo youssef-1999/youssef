@@ -235,7 +235,7 @@ export const projects = [
     tags: ["Flutter", "Dart", "Material Design"],
     category: ["flutter"],
     image: "/images/projects/contact.webp",
-    github: "https://github.com/youssef-1999/contact-ui",
+    github: "https://github.com/youssef-1999/contact",
     demo: "https://contact-apk-ui.vercel.app/",
   },
   {
@@ -244,7 +244,7 @@ export const projects = [
     tags: ["Flutter", "Dart", "Material Design"],
     category: ["flutter"],
     image: "/images/projects/whatsapp-ui-chat.webp",
-    github: "https://github.com/youssef-1999/WhatsAppChatWeb",
+    github: "https://github.com/youssef-1999/WhatsAppUIChat",
     demo: "https://whats-app-chat-web.vercel.app/",
   },
   {
