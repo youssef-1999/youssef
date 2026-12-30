@@ -5,10 +5,76 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-ink: #0b0b12;
-  --color-ink-2: #12121c;
+/* Site theme: every component uses these names (bg-ink, text-soft, border-overlay/10, ...).
+   To change a color in one mode, edit its value in :root (light) or .dark below. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-bar: var(--bar);
+  --color-overlay: var(--overlay);
+  --color-strong: var(--strong);
+  --color-content: var(--content);
+  --color-soft: var(--soft);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-pink: var(--accent-pink);
 }
+
+:root {
+  color-scheme: light;
+  --ink: #f8f8fc; /* page background */
+  --ink-2: #eeeef6; /* alternate section background */
+  --surface: #ffffff; /* cards */
+  --surface-2: #e4e4ee; /* image placeholders */
+  --surface-3: #f1f1f7;
+  --bar: #ffffff; /* navbar and social bar */
+  --overlay: #14142b; /* tint for borders and subtle fills, used with an opacity */
+  --strong: #0b0b12; /* text, strongest to faintest */
+  --content: var(--color-gray-900);
+  --soft: var(--color-gray-700);
+  --subtle: var(--color-gray-600);
+  --faint: var(--color-gray-500);
+  --accent-indigo: var(--color-indigo-600);
+  --accent-purple: var(--color-purple-700);
+  --accent-pink: var(--color-pink-600);
+  --hero-warm: #e8590c;
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: #0b0b12;
+  --ink-2: #12121c;
+  --surface: var(--color-neutral-900);
+  --surface-2: var(--color-neutral-800);
+  --surface-3: var(--color-neutral-700);
+  --bar: var(--color-neutral-950);
+  --overlay: #ffffff;
+  --strong: #ffffff;
+  --content: var(--color-gray-100);
+  --soft: var(--color-gray-300);
+  --subtle: var(--color-gray-400);
+  --faint: var(--color-gray-500);
+  --accent-indigo: var(--color-indigo-400);
+  --accent-purple: var(--color-purple-400);
+  --accent-pink: var(--color-pink-400);
+  --hero-warm: #ffaa40;
+}
+
+/* Brand colors are picked for dark backgrounds, so deepen them on light ones */
+:root:not(.dark) .tech-icon {
+  filter: brightness(0.8) saturate(1.2);
+}
+
+/* The hero video has a black frame: flip its lightness but keep its hues so it blends into a light page */
+:root:not(.dark) .hero-video {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 @keyframes gradient-x {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -71,7 +137,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-ink text-gray-100;
+    @apply bg-ink text-content;
   }
   html {
     @apply font-sans;

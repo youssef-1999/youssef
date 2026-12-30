@@ -54,7 +54,7 @@ export default function ProfessionalCertificates() {
   ];
 
   return (
-    <section className="bg-ink py-28 text-gray-100 relative">
+    <section className="bg-ink py-28 text-content relative">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Header */}
@@ -67,7 +67,7 @@ export default function ProfessionalCertificates() {
           Professional <span className="text-indigo-500">Certifications</span>
         </motion.h2>
 
-        <p className="text-gray-400 text-center max-w-2xl mx-auto mb-16 text-lg">
+        <p className="text-subtle text-center max-w-2xl mx-auto mb-16 text-lg">
           Diplomas, training, and certificates in software development, networking,
           cloud, and military service.
         </p>
@@ -76,14 +76,14 @@ export default function ProfessionalCertificates() {
 
           {/* Diplomas & training (no certificate image) */}
           <div>
-            <h3 className="mb-6 flex items-center gap-3 text-2xl font-semibold text-pink-400">
+            <h3 className="mb-6 flex items-center gap-3 text-2xl font-semibold text-accent-pink">
               <GraduationCap size={20} /> Diplomas & Training
             </h3>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {training.map(({ title, issuer }) => (
-                <li key={title} className="rounded-xl border border-white/10 bg-neutral-900 p-5">
+                <li key={title} className="rounded-xl border border-overlay/10 bg-surface p-5">
                   <p className="text-lg font-semibold">{title}</p>
-                  <p className="mt-1 text-sm text-gray-400">{issuer}</p>
+                  <p className="mt-1 text-sm text-subtle">{issuer}</p>
                 </li>
               ))}
             </ul>
@@ -106,7 +106,7 @@ export default function ProfessionalCertificates() {
                   <motion.div
                     key={idx}
                     whileHover={{ scale: 1.03 }}
-                    className="bg-neutral-900 border border-white/10 rounded-xl overflow-hidden shadow-lg 
+                    className="bg-surface border border-overlay/10 rounded-xl overflow-hidden shadow-lg 
                                hover:border-indigo-500/40 transition cursor-pointer"
                     onClick={() => setSelectedImage(cert.image)}
                   >
@@ -123,10 +123,10 @@ export default function ProfessionalCertificates() {
                       <h4 className="text-lg font-semibold">
                         {cert.title}
                       </h4>
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-subtle">
                         {cert.issuer}
                       </p>
-                      <p className="text-lg text-gray-500 mt-1">
+                      <p className="text-lg text-faint mt-1">
                         {cert.year}
                       </p>
                     </div>

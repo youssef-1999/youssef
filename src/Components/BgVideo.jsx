@@ -26,7 +26,7 @@ function BgVideo() {
       style={{ maskImage: edgeFade, WebkitMaskImage: edgeFade }}
     >
       {ready && (
-        <video src={video} autoPlay muted playsInline className="w-full h-full object-contain" />
+        <video src={video} autoPlay muted playsInline className="hero-video w-full h-full object-contain" />
       )}
     </div>
   )

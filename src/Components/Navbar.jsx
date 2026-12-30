@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { Download, Mail, Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { EMAIL_URL, CV_URL, CV_FILENAME, externalProps } from "./contact";
 
 const MENU_ITEMS = [
@@ -22,7 +23,7 @@ function NavActions() {
         href={CV_URL}
         download={CV_FILENAME}
         className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium
-                    text-gray-300 transition hover:bg-white/10 hover:text-white ${focusRing}`}
+                    text-soft transition hover:bg-overlay/10 hover:text-strong ${focusRing}`}
       >
         <Download size={16} /> Download CV
       </a>
@@ -65,9 +66,9 @@ function Navbar() {
   return (
     <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div
-        className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 pl-6 pr-3
-                    text-white shadow-xl backdrop-blur-xl transition-all duration-300
-                    ${scrolled || mobileOpen ? "bg-neutral-950/85 py-1.5" : "bg-neutral-950/40 py-3"}`}
+        className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-overlay/10 pl-6 pr-3
+                    text-strong shadow-xl backdrop-blur-xl transition-all duration-300
+                    ${scrolled || mobileOpen ? "bg-bar/85 py-1.5" : "bg-bar/40 py-3"}`}
       >
         {/* Logo */}
         <ScrollLink
@@ -100,13 +101,13 @@ function Navbar() {
                 onSetActive={() => setActive(item.path)}
                 onSetInactive={() => setActive((cur) => (cur === item.path ? "" : cur))}
                 className={`relative block cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors ${focusRing} ${
-                  active === item.path ? "text-white" : "text-gray-400 hover:text-white"
+                  active === item.path ? "text-strong" : "text-subtle hover:text-strong"
                 }`}
               >
                 {active === item.path && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-inset ring-white/10"
+                    className="absolute inset-0 rounded-full bg-overlay/10 ring-1 ring-inset ring-overlay/10"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}
@@ -117,20 +118,24 @@ function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-1 lg:flex">
+          <ThemeToggle className={focusRing} />
           <NavActions />
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((open) => !open)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full text-gray-200 transition hover:bg-white/10 lg:hidden ${focusRing}`}
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile toggles */}
+        <div className="flex items-center lg:hidden">
+          <ThemeToggle className={focusRing} />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full text-content transition hover:bg-overlay/10 ${focusRing}`}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -142,8 +147,8 @@ function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="mt-3 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-3xl border border-white/10 bg-neutral-950/95 p-3
-                       text-white shadow-2xl backdrop-blur-xl lg:hidden"
+            className="mt-3 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-3xl border border-overlay/10 bg-bar/95 p-3
+                       text-strong shadow-2xl backdrop-blur-xl lg:hidden"
           >
             <ul>
               {MENU_ITEMS.map((item) => (
@@ -152,7 +157,7 @@ function Navbar() {
                     {...linkProps(item)}
                     onClick={() => setMobileOpen(false)}
                     className={`block cursor-pointer rounded-2xl px-4 py-3.5 text-lg font-medium transition-colors ${focusRing} ${
-                      active === item.path ? "bg-white/10 text-white" : "text-gray-300 hover:bg-white/5 hover:text-white"
+                      active === item.path ? "bg-overlay/10 text-strong" : "text-soft hover:bg-overlay/5 hover:text-strong"
                     }`}
                   >
                     {item.name}
@@ -160,7 +165,7 @@ function Navbar() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-overlay/10 pt-3">
               <NavActions />
             </div>
           </motion.div>

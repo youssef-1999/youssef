@@ -153,13 +153,13 @@ const Testimonials = () => {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="relative text-center mb-16"
       >
-        <h2 className="text-4xl md:text-6xl font-bold text-gray-100 tracking-tight">
+        <h2 className="text-4xl md:text-6xl font-bold text-content tracking-tight">
           What Clients{" "}
-          <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-accent-purple to-accent-pink bg-clip-text text-transparent">
             Say About Me
           </span>
         </h2>
-        <p className="mt-6 text-gray-400 text-lg max-w-2xl mx-auto">
+        <p className="mt-6 text-subtle text-lg max-w-2xl mx-auto">
           Feedback from some amazing people I’ve had the pleasure to work with.
         </p>
       </motion.div>
@@ -174,18 +174,18 @@ const Testimonials = () => {
         {/* Featured recommendation */}
         <motion.figure
           variants={cardVariants}
-          className="relative rounded-3xl p-8 md:p-10 bg-linear-to-br from-purple-500/10 via-neutral-900/80 to-pink-500/10
-                     border border-white/10 backdrop-blur-xl"
+          className="relative rounded-3xl p-8 md:p-10 bg-linear-to-br from-purple-500/10 via-surface/80 to-pink-500/10
+                     border border-overlay/10 backdrop-blur-xl"
         >
           <Quote className="absolute top-6 right-6 w-12 h-12 text-purple-500/20" />
-          <blockquote className="text-gray-200 text-base md:text-lg leading-relaxed">
+          <blockquote className="text-content text-base md:text-lg leading-relaxed">
             “{featured.text}”
           </blockquote>
           <figcaption className="mt-8 flex items-center gap-4">
             <Avatar src={featured.image} name={featured.name} size="w-16 h-16" />
             <div>
-              <p className="text-white font-semibold text-lg">{featured.name}</p>
-              <p className="text-purple-400 text-sm">{featured.role}</p>
+              <p className="text-strong font-semibold text-lg">{featured.name}</p>
+              <p className="text-accent-purple text-sm">{featured.role}</p>
             </div>
           </figcaption>
         </motion.figure>
@@ -198,30 +198,30 @@ const Testimonials = () => {
               variants={cardVariants}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.3 }}
-              className="flex flex-col rounded-2xl p-6 bg-neutral-900/60 backdrop-blur-xl
-                         border border-white/10 hover:border-purple-500/40
+              className="flex flex-col rounded-2xl p-6 bg-surface/60 backdrop-blur-xl
+                         border border-overlay/10 hover:border-purple-500/40
                          hover:shadow-[0_20px_40px_-15px_rgba(139,92,246,0.35)] transition-colors"
             >
-              <Quote className="w-7 h-7 text-purple-400/60 mb-4" />
+              <Quote className="w-7 h-7 text-accent-purple/60 mb-4" />
               <blockquote
                 dir="auto"
-                className="text-gray-300 text-sm md:text-base leading-relaxed grow"
+                className="text-soft text-sm md:text-base leading-relaxed grow"
               >
                 {client.text}
               </blockquote>
-              <figcaption className="mt-6 pt-5 border-t border-white/10 flex items-center gap-3">
+              <figcaption className="mt-6 pt-5 border-t border-overlay/10 flex items-center gap-3">
                 <Avatar src={client.image} name={client.name} size="w-11 h-11" />
                 <div className="min-w-0">
-                  <p className="text-white font-semibold truncate">{client.name}</p>
-                  <p className="text-purple-400 text-xs truncate">{client.role}</p>
+                  <p className="text-strong font-semibold truncate">{client.name}</p>
+                  <p className="text-accent-purple text-xs truncate">{client.role}</p>
                 </div>
                 {client.screenshot && (
                   <button
                     onClick={() => setScreenshot(client)}
                     aria-label={`View original feedback from ${client.name}`}
                     title="View original"
-                    className="ml-auto shrink-0 w-9 h-9 grid place-items-center rounded-full border border-white/10
-                               text-gray-400 hover:text-white hover:border-purple-400 transition-colors cursor-pointer"
+                    className="ml-auto shrink-0 w-9 h-9 grid place-items-center rounded-full border border-overlay/10
+                               text-subtle hover:text-strong hover:border-purple-400 transition-colors cursor-pointer"
                   >
                     <ImageIcon size={16} />
                   </button>

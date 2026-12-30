@@ -58,13 +58,13 @@ const ReviewForm = () => {
 
   return (
     <section className="w-full max-w-2xl mx-auto px-4 py-12">
-      <div className="rounded-2xl border border-white/10 bg-neutral-900/60 backdrop-blur-xl p-6 shadow-lg md:p-8">
+      <div className="rounded-2xl border border-overlay/10 bg-surface/60 backdrop-blur-xl p-6 shadow-lg md:p-8">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-100">
+          <h2 className="text-2xl font-bold text-content">
             Leave a Review
           </h2>
 
-          <p className="mt-2 text-sm text-gray-400">
+          <p className="mt-2 text-sm text-subtle">
             We would love to hear your feedback.
           </p>
         </div>
@@ -84,7 +84,7 @@ const ReviewForm = () => {
           <div>
             <label
               htmlFor="name"
-              className="mb-2 block text-sm font-medium text-gray-300"
+              className="mb-2 block text-sm font-medium text-soft"
             >
               Your Name
             </label>
@@ -96,13 +96,13 @@ const ReviewForm = () => {
               required
               maxLength={80}
               placeholder="Enter your name"
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full rounded-xl border border-overlay/10 bg-overlay/5 px-4 py-3 text-content placeholder:text-faint outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
 
           {/* Rating */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-300">
+            <label className="mb-2 block text-sm font-medium text-soft">
               Your Rating
             </label>
 
@@ -114,8 +114,8 @@ const ReviewForm = () => {
                   onClick={() => setRating(star)}
                   className={`text-3xl transition ${
                     star <= rating
-                      ? "text-yellow-400"
-                      : "text-gray-600 hover:text-yellow-300"
+                      ? "text-yellow-500 dark:text-yellow-400"
+                      : "text-overlay/30 hover:text-yellow-500 dark:hover:text-yellow-300"
                   }`}
                 >
                   ★
@@ -135,7 +135,7 @@ const ReviewForm = () => {
           <div>
             <label
               htmlFor="review"
-              className="mb-2 block text-sm font-medium text-gray-300"
+              className="mb-2 block text-sm font-medium text-soft"
             >
               Your Review
             </label>
@@ -147,20 +147,20 @@ const ReviewForm = () => {
               rows="5"
               maxLength={2000}
               placeholder="Write your review..."
-              className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-gray-100 placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full resize-none rounded-xl border border-overlay/10 bg-overlay/5 px-4 py-3 text-content placeholder:text-faint outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             />
           </div>
 
           {/* Success */}
           {success && (
-            <div className="rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-400">
+            <div className="rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-700 dark:text-green-400">
               {success}
             </div>
           )}
 
           {/* Error */}
           {error && (
-            <div className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400">
+            <div className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-400">
               {error}
             </div>
           )}

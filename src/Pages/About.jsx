@@ -23,8 +23,8 @@ const fadeUp = {
 };
 
 const SectionTitle = ({ icon: Icon, children }) => (
-  <h3 className="flex items-center gap-3 text-2xl md:text-3xl font-bold text-gray-100 mb-8">
-    <span className="grid place-items-center w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400">
+  <h3 className="flex items-center gap-3 text-2xl md:text-3xl font-bold text-content mb-8">
+    <span className="grid place-items-center w-10 h-10 rounded-xl bg-indigo-500/15 text-accent-indigo">
       <Icon size={20} />
     </span>
     {children}
@@ -33,7 +33,7 @@ const SectionTitle = ({ icon: Icon, children }) => (
 
 export default function About() {
   return (
-    <section className="relative bg-ink-2 text-gray-100 py-24 px-6 overflow-hidden">
+    <section className="relative bg-ink-2 text-content py-24 px-6 overflow-hidden">
       <div className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto">
@@ -45,14 +45,14 @@ export default function About() {
           viewport={{ once: true, amount: 0.3 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <p className="text-indigo-400 font-medium tracking-widest uppercase text-sm mb-4">About Me</p>
+          <p className="text-accent-indigo font-medium tracking-widest uppercase text-sm mb-4">About Me</p>
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
             Senior <span className="text-indigo-500">Full Stack</span> Engineer
           </h2>
-          <p className="mt-4 flex items-center justify-center gap-2 text-gray-400">
+          <p className="mt-4 flex items-center justify-center gap-2 text-subtle">
             <MapPin size={16} /> Cairo, Egypt · Angular · React · React Native · TypeScript · Laravel · PHP
           </p>
-          <p className="mt-8 text-gray-300 text-lg leading-relaxed">
+          <p className="mt-8 text-soft text-lg leading-relaxed">
             I design, build, and ship production web applications end to end. I own two Angular admin
             dashboard products from architecture to delivery — including security-critical two-factor
             authentication, AI-powered features, and bilingual English/Arabic RTL design systems — and
@@ -63,7 +63,7 @@ export default function About() {
             <a
               href={CV_URL}
               download={CV_FILENAME}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 font-medium transition"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 text-white hover:bg-indigo-500 font-medium transition"
             >
               <Download size={18} /> Download CV
             </a>
@@ -71,7 +71,7 @@ export default function About() {
               href="https://www.linkedin.com/in/youssefabdelbaky"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:border-indigo-400 hover:text-indigo-300 font-medium transition"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-overlay/20 hover:border-indigo-400 hover:text-accent-indigo font-medium transition"
             >
               LinkedIn <ExternalLink size={16} />
             </a>
@@ -88,10 +88,10 @@ export default function About() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6 text-center"
+              className="rounded-2xl border border-overlay/10 bg-surface/60 p-6 text-center"
             >
-              <p className="text-3xl md:text-4xl font-bold text-indigo-400">{s.value}</p>
-              <p className="mt-2 text-sm text-gray-400">{s.label}</p>
+              <p className="text-3xl md:text-4xl font-bold text-accent-indigo">{s.value}</p>
+              <p className="mt-2 text-sm text-subtle">{s.label}</p>
             </motion.div>
           ))}
         </div>
@@ -99,7 +99,7 @@ export default function About() {
         {/* Experience */}
         <div className="mt-24">
           <SectionTitle icon={Briefcase}>Professional Experience</SectionTitle>
-          <ol className="relative border-l border-white/10 ml-3 space-y-10">
+          <ol className="relative border-l border-overlay/10 ml-3 space-y-10">
             {experiences.map((job, i) => (
               <motion.li
                 key={job.period + job.company}
@@ -115,11 +115,11 @@ export default function About() {
                     i === 0 ? "bg-indigo-400 shadow-[0_0_12px_4px_rgba(99,102,241,0.6)]" : "bg-indigo-600"
                   }`}
                 />
-                <div className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6 hover:border-indigo-500/40 transition-colors">
+                <div className="rounded-2xl border border-overlay/10 bg-surface/60 p-6 hover:border-indigo-500/40 transition-colors">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h4 className="text-xl font-semibold">{job.title}</h4>
-                      <p className="text-indigo-400">
+                      <p className="text-accent-indigo">
                         {job.url ? (
                           <a
                             href={job.url}
@@ -132,15 +132,15 @@ export default function About() {
                         ) : (
                           job.company
                         )}{" "}
-                        <span className="text-gray-500">· {job.type}</span>
+                        <span className="text-faint">· {job.type}</span>
                       </p>
-                      {job.companyNote && <p className="mt-1 text-sm text-gray-400">{job.companyNote}</p>}
+                      {job.companyNote && <p className="mt-1 text-sm text-subtle">{job.companyNote}</p>}
                     </div>
-                    <span className="text-sm text-gray-400 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">
+                    <span className="text-sm text-subtle bg-overlay/5 px-3 py-1 rounded-full whitespace-nowrap">
                       {job.period}
                     </span>
                   </div>
-                  <ul className="mt-4 space-y-2 text-gray-300 text-sm md:text-base leading-relaxed">
+                  <ul className="mt-4 space-y-2 text-soft text-sm md:text-base leading-relaxed">
                     {job.points.map((p) => (
                       <li key={p} className="flex gap-3">
                         <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
@@ -150,7 +150,7 @@ export default function About() {
                   </ul>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {job.tags.map((t) => (
-                      <span key={t} className="text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                      <span key={t} className="text-xs px-2.5 py-1 rounded-md bg-indigo-500/10 text-accent-indigo border border-indigo-500/20">
                         {t}
                       </span>
                     ))}
@@ -174,21 +174,21 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6"
+            className="rounded-2xl border border-overlay/10 bg-surface/60 p-6"
           >
             <div className="flex items-center gap-3 mb-4">
-              <GraduationCap size={20} className="text-indigo-400" />
+              <GraduationCap size={20} className="text-accent-indigo" />
               <h4 className="text-lg font-semibold">Education</h4>
             </div>
             <p className="font-medium">Bachelor of Computer Engineering</p>
-            <p className="text-indigo-400 text-sm">Pharos University in Alexandria · 2017 – 2022</p>
-            <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+            <p className="text-accent-indigo text-sm">Pharos University in Alexandria · 2017 – 2022</p>
+            <p className="mt-3 text-sm text-subtle leading-relaxed">
               Grade: Very Good · Graduation project: Online Examination System using React.js
             </p>
-            <div className="mt-5 border-t border-white/10 pt-5">
+            <div className="mt-5 border-t border-overlay/10 pt-5">
               <p className="font-medium">El Quds American School</p>
-              <p className="text-indigo-400 text-sm">Alexandria, Egypt · 2009 – 2017</p>
-              <p className="mt-2 text-sm text-gray-400">GPA: 3.9</p>
+              <p className="text-accent-indigo text-sm">Alexandria, Egypt · 2009 – 2017</p>
+              <p className="mt-2 text-sm text-subtle">GPA: 3.9</p>
             </div>
           </motion.div>
 
@@ -198,10 +198,10 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6"
+            className="rounded-2xl border border-overlay/10 bg-surface/60 p-6"
           >
             <div className="flex items-center gap-3 mb-4">
-              <Languages size={20} className="text-indigo-400" />
+              <Languages size={20} className="text-accent-indigo" />
               <h4 className="text-lg font-semibold">Languages</h4>
             </div>
             <ul className="space-y-3 text-sm">
@@ -213,9 +213,9 @@ export default function About() {
                 <li key={lang}>
                   <div className="flex justify-between mb-1">
                     <span>{lang}</span>
-                    <span className="text-gray-400">{level}</span>
+                    <span className="text-subtle">{level}</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-white/10">
+                  <div className="h-1.5 rounded-full bg-overlay/10">
                     <div className={`h-full rounded-full bg-indigo-500 ${width}`} />
                   </div>
                 </li>

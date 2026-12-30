@@ -20,12 +20,12 @@ function ProjectImage({ src, alt }) {
   const [status, setStatus] = useState("loading");
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-neutral-800">
+    <div className="relative aspect-video overflow-hidden bg-surface-2">
       {status === "loading" && (
-        <div className="absolute inset-0 animate-pulse bg-linear-to-br from-neutral-800 via-neutral-700/60 to-neutral-800" />
+        <div className="absolute inset-0 animate-pulse bg-linear-to-br from-surface-2 via-surface-3 to-surface-2" />
       )}
       {status === "error" ? (
-        <div className="absolute inset-0 grid place-items-center text-gray-500">
+        <div className="absolute inset-0 grid place-items-center text-faint">
           <ImageOff size={32} />
         </div>
       ) : (
@@ -57,7 +57,7 @@ function ProjectCard({ project, index }) {
       whileInView="visible"
       exit="exit"
       viewport={{ once: true, amount: 0.15 }}
-      className="group flex flex-col bg-neutral-900/60 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/10
+      className="group flex flex-col bg-surface/60 backdrop-blur-xl rounded-2xl overflow-hidden border border-overlay/10
                  hover:border-purple-500/40 hover:shadow-[0_20px_50px_-15px_rgba(139,92,246,0.35)]
                  transition-[border-color,box-shadow] duration-300"
     >
@@ -65,12 +65,12 @@ function ProjectCard({ project, index }) {
 
       <div className="flex flex-col flex-1 p-6">
         {badge && (
-          <span className="self-start mb-3 text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+          <span className="self-start mb-3 text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-purple-500/15 text-accent-purple border border-purple-500/30">
             {badge}
           </span>
         )}
-        <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-        <p className="text-gray-400 text-sm leading-relaxed mb-5 line-clamp-3" title={project.desc}>
+        <h3 className="text-xl font-bold text-strong mb-2">{project.title}</h3>
+        <p className="text-subtle text-sm leading-relaxed mb-5 line-clamp-3" title={project.desc}>
           {project.desc}
         </p>
 
@@ -78,7 +78,7 @@ function ProjectCard({ project, index }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-md text-xs text-gray-300"
+              className="px-2.5 py-1 bg-overlay/5 border border-overlay/10 rounded-md text-xs text-soft"
             >
               {tag}
             </span>
@@ -91,8 +91,8 @@ function ProjectCard({ project, index }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black text-sm font-semibold rounded-full
-                         hover:bg-purple-200 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-strong text-ink text-sm font-semibold rounded-full
+                         hover:bg-strong/85 transition-colors"
             >
               {project.demoLabel || "Live Demo"} <ExternalLink size={15} />
             </a>
@@ -102,8 +102,8 @@ function ProjectCard({ project, index }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/20 text-white text-sm font-semibold rounded-full
-                         hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-overlay/20 text-strong text-sm font-semibold rounded-full
+                         hover:bg-overlay/10 transition-colors"
             >
               <Github size={15} /> Code
             </a>
@@ -154,13 +154,13 @@ const Projects = () => {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-6xl font-bold text-gray-100 tracking-tight">
+          <h2 className="text-4xl md:text-6xl font-bold text-content tracking-tight">
             Featured{" "}
-            <span className="bg-linear-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-accent-purple to-accent-pink bg-clip-text text-transparent">
               Projects
             </span>
           </h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-subtle max-w-2xl mx-auto">
             Production client platforms, full stack apps, and experiments — built with modern technologies
             and obsessive attention to detail.
           </p>
@@ -177,7 +177,7 @@ const Projects = () => {
                 aria-selected={active}
                 onClick={() => selectFilter(c.id)}
                 className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                  active ? "text-white" : "text-gray-400 hover:text-white"
+                  active ? "text-white" : "text-subtle hover:text-strong"
                 }`}
               >
                 {active && (
@@ -208,10 +208,10 @@ const Projects = () => {
           <div className="mt-12 flex justify-center">
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white font-medium
-                         hover:border-purple-400 hover:bg-white/5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-overlay/20 text-strong font-medium
+                         hover:border-purple-400 hover:bg-overlay/5 transition-colors cursor-pointer"
             >
-              Show more <span className="text-gray-400">({remaining})</span>
+              Show more <span className="text-subtle">({remaining})</span>
               <ChevronDown size={18} />
             </button>
           </div>

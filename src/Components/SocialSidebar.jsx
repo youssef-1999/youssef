@@ -23,7 +23,7 @@ export default function SocialSidebar() {
     >
       <ul
         className="flex flex-col items-center gap-1 md:gap-1.5 p-1 md:p-1.5 rounded-full
-                   bg-neutral-950/70 backdrop-blur-xl border border-white/10
+                   bg-bar/70 backdrop-blur-xl border border-overlay/10
                    shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
       >
         {CONTACT_LINKS.map(({ label, href, icon: Icon }) => {
@@ -34,7 +34,7 @@ export default function SocialSidebar() {
                 aria-label={label}
                 {...externalProps(href)}
                 className="grid place-items-center w-8 h-8 md:w-10 md:h-10 rounded-full
-                           text-gray-400 transition-all duration-300
+                           text-subtle transition-all duration-300
                            hover:text-white hover:bg-indigo-600 hover:-translate-y-0.5
                            hover:shadow-[0_0_18px_rgba(99,102,241,0.55)]
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
@@ -46,8 +46,8 @@ export default function SocialSidebar() {
               <span
                 role="tooltip"
                 className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-3
-                           whitespace-nowrap rounded-md bg-neutral-900 border border-white/10
-                           px-2.5 py-1 text-xs font-medium text-white
+                           whitespace-nowrap rounded-md bg-surface border border-overlay/10
+                           px-2.5 py-1 text-xs font-medium text-strong
                            opacity-0 translate-x-1 transition-all duration-200
                            group-hover:opacity-100 group-hover:translate-x-0
                            group-focus-within:opacity-100 group-focus-within:translate-x-0
@@ -64,7 +64,7 @@ export default function SocialSidebar() {
       <motion.span
         variants={item}
         aria-hidden="true"
-        className="hidden md:block w-px h-20 bg-gradient-to-b from-white/30 to-transparent"
+        className="hidden md:block w-px h-20 bg-gradient-to-b from-overlay/30 to-transparent"
       />
     </motion.aside>
   );

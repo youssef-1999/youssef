@@ -22,7 +22,7 @@ function IntroLoader() {
       />
       <div className="relative flex flex-col items-center">
         <div className="relative">
-          <span className={letterBase} style={{ color: "transparent", WebkitTextStroke: "2px rgba(255,255,255,0.18)" }}>
+          <span className={letterBase} style={{ color: "transparent", WebkitTextStroke: "2px color-mix(in srgb, var(--overlay) 18%, transparent)" }}>
             YA
           </span>
           <span
@@ -32,8 +32,8 @@ function IntroLoader() {
             YA
           </span>
         </div>
-        <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.5em] text-gray-400">Youssef Abd El Baky</p>
-        <div className="mt-6 h-[2px] w-40 sm:w-56 overflow-hidden rounded-full bg-white/10">
+        <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.5em] text-subtle">Youssef Abd El Baky</p>
+        <div className="mt-6 h-[2px] w-40 sm:w-56 overflow-hidden rounded-full bg-overlay/10">
           <div
             className="intro-bar h-full origin-left"
             style={{ backgroundImage: "linear-gradient(90deg, #ffb347, #ff3d8b, #b43dff)" }}

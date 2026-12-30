@@ -4,7 +4,7 @@ import { EMAIL_URL, SOCIAL_LINKS, externalProps } from "../Components/contact";
 
 export default function Contact() {
   return (
-    <div className="bg-ink-2 text-gray-100">
+    <div className="bg-ink-2 text-content">
     <ReviewForm/>
     <section className="relative py-24 overflow-hidden">
       
@@ -19,7 +19,7 @@ export default function Contact() {
         </h2>
 
         {/* Subtitle */}
-        <p className="mt-4 text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
+        <p className="mt-4 text-soft max-w-2xl mx-auto text-lg leading-relaxed">
           I’m currently open to Full Stack Developer roles, freelance projects,
           and long-term collaborations. Let’s build something impactful.
         </p>
@@ -32,7 +32,7 @@ export default function Contact() {
             href={EMAIL_URL}
             {...externalProps(EMAIL_URL)}
             className="group flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 
-                       hover:bg-indigo-700 transition font-medium shadow-lg shadow-indigo-600/20"
+                       hover:bg-indigo-700 transition font-medium text-white shadow-lg shadow-indigo-600/20"
           >
             <Mail size={18} />
             Email Me
@@ -44,8 +44,8 @@ export default function Contact() {
               key={label}
               href={href}
               {...externalProps(href)}
-              className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20
-                         hover:bg-white/10 transition font-medium"
+              className="flex items-center gap-2 px-6 py-3 rounded-full border border-overlay/20
+                         hover:bg-overlay/10 transition font-medium"
             >
               <Icon size={18} />
               {label}
@@ -54,7 +54,7 @@ export default function Contact() {
         </div>
 
         {/* Footer Line */}
-        <p className="mt-12 text-sm text-gray-500">
+        <p className="mt-12 text-sm text-faint">
           © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Youssef Abd El Baky — Senior Full Stack Engineer
         </p>
       </div>
