@@ -74,7 +74,7 @@ export const projects = [
     category: ["client", "react"],
     image: "/images/projects/nakfeek.webp",
     github: "",
-    demo: "https://nakfeek-sa.com",
+    demo: "https://nakfeek.vercel.app",
   },
   {
     title: "Tarkebat — Woodwork & Interior Decor",
