@@ -400,4 +400,22 @@ export const projects = [
     github: "https://github.com/youssef-1999/movies-apk",
     demo: "",
   },
+ {
+ title: "Islami — Flutter Quran App",
+ desc: "Flutter app for daily worship: Quran tab with sura list and reading screens, Hadith, live radio, a digital sebha counter and prayer times.",
+ tags: ["Flutter", "Dart", "Material Design"],
+ category: ["flutter"],
+ image: "/images/projects/islami-app.webp",
+ github: "https://github.com/youssef-1999/islamic-app",
+ demo: "",
+ },
+ {
+ title: "Evently — Flutter Event App",
+ desc: "Event app built with Flutter and Firebase: sign up and sign in, browse and create events, event details, and a first-run screen for choosing language and theme.",
+ tags: ["Flutter", "Dart", "Firebase", "i18n / RTL"],
+ category: ["flutter"],
+ image: "/images/projects/evently.webp",
+ github: "https://github.com/youssef-1999/evently",
+ demo: "",
+ },
 ];
