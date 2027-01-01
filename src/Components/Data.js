@@ -212,6 +212,15 @@ export const projects = [
     demo: "https://shopping-app-rmha.vercel.app/",
   },
   {
+    title: "E-Commerce App — React Native",
+    desc: "Cross-platform mobile shopping app in React Native and TypeScript: an animated product carousel, browsing by category, a searchable catalogue with new arrivals, a wishlist, a Redux-managed cart, and register/login with the auth token kept on the device, all on a REST e-commerce API.",
+    tags: ["React Native", "TypeScript", "Redux Toolkit", "React Navigation", "REST API"],
+    category: ["react"],
+    image: "/images/projects/ecommerce-react-native.webp",
+    github: "https://github.com/youssef-1999/e-commerce-react-native",
+    demo: "",
+  },
+  {
     title: "Sign Up / Sign In System",
     desc: "Authentication flow with sign up, sign in, protected routes, and LocalStorage-based session handling.",
     tags: ["React", "React Router", "Tailwind CSS", "LocalStorage"],
